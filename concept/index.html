@@ -42,7 +42,7 @@ ul{margin:0;padding-left:18px;font-size:14px}li{margin:4px 0}
 </head>
 <body>
 <header>
-  <h1>G5 case look concept, rev C</h1>
+  <h1>G5 case look concept, rolled ribbon</h1>
   <p class="sub">Look only, for agreeing on the shape before any engineering. Two shelves hang off the main pillar on the left, a lower shelf and a PSU shelf sit on the right, and everything under the tray stays inside its footprint.</p>
 </header>
 <div class="wrap">
@@ -57,17 +57,17 @@ ul{margin:0;padding-left:18px;font-size:14px}li{margin:4px 0}
     <div class="card"><h2>Selected</h2><div id="info">Hover to name a part, click for a note, double-click to show it alone.</div><button id="all" style="margin-top:8px">Show everything</button></div>
     <div class="card"><h2>Show</h2>
       <label class="row"><input type="checkbox" id="t-pc" checked>PC components</label>
-      <label class="row"><input type="checkbox" id="t-handle" checked>Handle</label>
-      <label class="row"><input type="checkbox" id="t-tray" checked>Motherboard tray</label>
+      <label class="row"><input type="checkbox" id="t-handle" checked><span id="handle-label">Handle</span></label>
+      <label class="row"><input type="checkbox" id="t-tray" checked><span id="tray-label">Motherboard tray</span></label>
       <label class="row"><input type="checkbox" id="t-foot">Tray footprint outline</label>
       <label class="row"><input type="checkbox" id="t-gpu2">Second GPU (future add-on)</label>
       <label class="row"><input type="checkbox" id="t-xray">See inside the pillar</label>
     </div>
-    <div class="card"><h2>Handle style</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="1">1 Flat band</button><button data-h="2">2 One tube</button><button data-h="3">3 Solid fins</button></div></div>
+    <div class="card"><h2>Handle style</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="6">Rolled ribbon</button><button data-h="5">A-frame lip</button><button data-h="4">Folded tray</button><button data-h="1">1 Flat band</button><button data-h="2">2 One tube</button><button data-h="3">3 Solid fins</button></div></div>
     <div class="card"><h2>Explode</h2><input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode"></div>
     <div class="card"><h2>Worth a look</h2><ul>
       <li>The PSU is 150 mm wide, so the pillar is moved left of centre to fit it beside the pillar under the tray.</li>
-      <li>Three handle styles to compare: pick one under Handle style. Each is a single continuous form that also makes the tray's edges.</li>
+      <li>Select Left to see how the front diagonal and rear upright meet beneath the flat lip.</li>
       <li>The pillar is 62 mm wide and open at the back for cable routing, with tie bars across the opening and steel tie rods hidden in its side walls. Tick "See inside the pillar".</li>
       <li>The left shelves are now about 71 mm wide, with curved gussets underneath.</li>
       <li>The second GPU is left out for now. The right outer wall gets four hidden M4 nut pockets, so a GPU bracket can bolt on later without reprinting anything. Tick it to preview.</li>
@@ -311,7 +311,21 @@ function fin(sx){ const th=13.6, bev=2.2, g=new THREE.ExtrudeGeometry(finShape()
   const bar=sweepA(S,6.8,14.6,.25,M.alu); bar.material.polygonOffset=true; bar.material.polygonOffsetFactor=2; bar.material.polygonOffsetUnits=2;
   style(3,'hs3','Handle style 3: solid fins','Each side is one solid sculpted fin that is also the tray side edge: it rises from the front in a long concave curve into the leaning leg, and a flat crossbar of the same section joins the two at the top.',
     [fin(1),fin(-1),bar], trayPanel(-145,145)); }
-let HSTYLE=+((location.hash.match(/h(\d)/)||[])[1]||3);
+const {foldedTray} = await import('./folded-tray.js');
+const shell = add(tray,part('fold','Folded tray and handle','handle',foldedTray(M.alu),
+  'The tray turns upward around one rounded opening. Appearance study only.',V(0,0,120)));
+shell.hv=4;
+HV.push(shell);
+const {aFrameTray} = await import('./a-frame-tray.js');
+const frame = add(tray,part('aframe','A-frame tray and flat lip','handle',aFrameTray(M.alu),
+  'Front diagonals meet the rear uprights beneath a broad flat grip. Appearance study only.',V(0,0,120)));
+frame.hv=5;
+HV.push(frame);
+const ribbon=add(tray,part('ribbon','Rolled ribbon tray','handle',aFrameTray(M.alu,true),
+  'Slim braces rise from the front corners to meet the uprights halfway up. The rounded shoulders turn into a flat grip centered over the tilted tray.',V(0,0,120)));
+ribbon.hv=6;
+HV.push(ribbon);
+let HSTYLE=+((location.hash.match(/h(\d)/)||[])[1]||6);
 if(webgl) load.remove(); else load.textContent='WebGL is turned off in this browser, so the 3D view cannot draw.';
 
 // ---------------- UI
@@ -320,7 +334,10 @@ const setGroup=(fn,on)=>parts.filter(fn).forEach(p=>p.obj.visible=on);
 setGroup(p=>p.grp==='gpu2',false);
 document.getElementById('t-pc').onchange=e=>setGroup(p=>p.grp==='pc',e.target.checked);
 const tH=document.getElementById('t-handle'), tT=document.getElementById('t-tray');
-function applyH(){ HV.forEach(p=>p.obj.visible = p.hv===HSTYLE && (p.hvTray?tT.checked:tH.checked)); document.querySelectorAll('[data-h]').forEach(b=>b.style.borderColor=(+b.dataset.h===HSTYLE)?'var(--ink)':''); }
+function applyH(){
+ document.getElementById('handle-label').textContent=HSTYLE>=4?'Tray and handle':'Handle';
+ document.getElementById('tray-label').textContent=HSTYLE>=4?'Tray dock':'Motherboard tray';
+ HV.forEach(p=>p.obj.visible = p.hv===HSTYLE && (p.hvTray?tT.checked:tH.checked)); document.querySelectorAll('[data-h]').forEach(b=>b.style.borderColor=(+b.dataset.h===HSTYLE)?'var(--ink)':''); }
 document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{HSTYLE=+b.dataset.h; applyH();});
 tH.onchange=applyH;
 tT.onchange=e=>{setGroup(p=>p.id==='tray',e.target.checked); applyH();};

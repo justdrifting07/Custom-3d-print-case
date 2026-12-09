@@ -10,7 +10,7 @@
 - Manufacturer range: nozzle 230–260 °C, bed 70–90 °C, up to 300 mm/s.
 - Drying: 65 °C for 8–12 h. The owner's spool arrived fully sealed.
 - What has worked so far: Bambu Studio's **Generic PETG** profile at **Normal** speed printed the fit gauge and the fastener coupon cleanly.
-- For show surfaces, slower outer walls usually look better on metallic filament. Treat this as a suggestion to test, not something measured.
+- Use a low-speed process preset for the tray and subsequent case plates. Favor a consistent outer-wall speed on visible silver surfaces, including the rolled-ribbon handle. Use a small curved sample to select the finish before saving the exact speeds in the production 3MF.
 
 ## Orientation
 See design-rules.md. No visible face may go against the build plate.

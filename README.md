@@ -1,3 +1,5 @@
+**Current status:** See [the latest handoff](docs/CLAUDE-HANDOFF.md) before using any tray or pedestal files.
+
 # Custom 3D-printed PC case ("G5 Edition")
 
 This is an open-frame PC case, printed in silver PETG and inspired by the Power Mac G5. It is designed around one specific build (listed below). This repository holds everything needed to finish the design: the decisions made so far, the measurements taken from the real parts, the fastener test results, the design rules, the current 3D concept and the original V10.4 CAD.

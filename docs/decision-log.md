@@ -1,6 +1,17 @@
 # Decision log (newest first)
 
+Owner wants the motherboard tray first for operating the PC on a desk. Proposed outboard bench feet and side-access dock retainers permit transfer with electronics installed.
+
+Owner selected 01 Rolled ribbon. The concept now defaults to this style. Assumed 219 mm local crown height and 42 mm shoulder radius, with the crown midpoint vertically over the tray pivot and braces merging at half height. Appearance model only.
+
+Rev E adds the requested A-shaped sides and G5-style flat crown. The 54 × 14 mm lip section is provisional.
+
+Rev D proposes folding the tray into the handle to keep the sides flush throughout the bend. Appearance review pending.
+
 ## 2026-12-09
+- Owner prefers low-speed printing for a more even metallic silver finish on the tray and case.
+- Owner requires hand access through the rear of the support. Proposed a forward closed structural section, clear rear cable bay and base-supported outer PSU rail. See assembly-plan.md for print splits and service sequence.
+- Owner requested that the printable rolled-ribbon case incorporate the coupon-tested fastener fits and gauge-confirmed board mounts. See the print handoff for the outstanding M5 recess check.
 - **The handle went through four attempts, all rejected by the owner.** Don't repeat these:
   1. Load-bearing legs printed into widened tray halves, with flared roots. Owner: "looks even worse".
   2. Two new swept front and rear arches with flared roots. Owner: "ew".
