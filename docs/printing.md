@@ -1,0 +1,21 @@
+# Printing
+
+## Printer: Bambu Lab H2C (dual nozzle), using Bambu Studio on Linux
+- Left nozzle build volume: 325 × 320 × 320 mm.
+- Right nozzle build volume: 325 × 320 × 325 mm.
+- Source: the Bambu Lab wiki. Check against the current wiki before you plan plates.
+- Parts wider than about 315 mm (allowing for a brim) must be split. The tray is 316–340 mm wide, so it splits into left and right halves, joined under the motherboard where the seam is hidden.
+
+## Filament: TINMORRY metallic silver PETG
+- Manufacturer range: nozzle 230–260 °C, bed 70–90 °C, up to 300 mm/s.
+- Drying: 65 °C for 8–12 h. The owner's spool arrived fully sealed.
+- What has worked so far: Bambu Studio's **Generic PETG** profile at **Normal** speed printed the fit gauge and the fastener coupon cleanly.
+- For show surfaces, slower outer walls usually look better on metallic filament. Treat this as a suggestion to test, not something measured.
+
+## Orientation
+See design-rules.md. No visible face may go against the build plate.
+
+## Deliverable format (still to produce)
+- One STL and one STEP per part, named `NN_partname`.
+- 3MF plates for Bambu Studio with each part already oriented, with nozzle assignment and per-plate notes.
+- A note per plate with estimated time and mass, taken from the slicer. Don't guess these numbers.

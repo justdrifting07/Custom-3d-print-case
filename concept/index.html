@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G5 case look concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm product page; this is a look review, not an engineering sheet.
+IDEA: the case sits on a soft studio sweep like an Apple product shot.
+PICTURE: the live 3D model fills the first screen; a quiet rail lists parts.
+COLOUR and TYPE: aluminium greys, graphite components, one orange accent (ARM guard). Inter.
+LAYOUT: viewer left and large, rail right; stacks under 860px.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#15171a);--panel:light-dark(#fff,#1d2024);--ink:light-dark(#1b1d20,#e8eaed);--mute:light-dark(#5f656d,#9aa1aa);--line:light-dark(#d9dce0,#2c3036);--acc:#f26a1b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 10px}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0;max-width:80ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:0 max(3vw,16px) 28px}
+.view{position:relative;height:min(80vh,860px);min-height:440px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,light-dark(#fff,#2a2e34),light-dark(#d3d7dc,#0f1114));border:1px solid var(--line)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;padding:20px;text-align:center}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;display:none;white-space:nowrap}
+.views{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:15px;margin:0 0 6px;font-weight:600}
+label.row{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer;font-size:14px}
+label.row input{width:18px;height:18px;accent-color:#6b7480}
+input[type=range]{width:100%;accent-color:#6b7480;height:30px}
+#info{font-size:14px;min-height:72px;color:var(--mute)}#info b{color:var(--ink);display:block}
+ul{margin:0;padding-left:18px;font-size:14px}li{margin:4px 0}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.view{height:64vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>G5 case look concept, rev C</h1>
+  <p class="sub">Look only, for agreeing on the shape before any engineering. Two shelves hang off the main pillar on the left, a lower shelf and a PSU shelf sit on the right, and everything under the tray stays inside its footprint.</p>
+</header>
+<div class="wrap">
+  <div class="view" id="view">
+    <div id="load">Loading 3D model…</div>
+    <div id="tip"></div>
+    <div class="views">
+      <button data-v="iso">3/4</button><button data-v="front">Front</button><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+    </div>
+  </div>
+  <aside>
+    <div class="card"><h2>Selected</h2><div id="info">Hover to name a part, click for a note, double-click to show it alone.</div><button id="all" style="margin-top:8px">Show everything</button></div>
+    <div class="card"><h2>Show</h2>
+      <label class="row"><input type="checkbox" id="t-pc" checked>PC components</label>
+      <label class="row"><input type="checkbox" id="t-handle" checked>Handle</label>
+      <label class="row"><input type="checkbox" id="t-tray" checked>Motherboard tray</label>
+      <label class="row"><input type="checkbox" id="t-foot">Tray footprint outline</label>
+      <label class="row"><input type="checkbox" id="t-gpu2">Second GPU (future add-on)</label>
+      <label class="row"><input type="checkbox" id="t-xray">See inside the pillar</label>
+    </div>
+    <div class="card"><h2>Handle style</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="1">1 Flat band</button><button data-h="2">2 One tube</button><button data-h="3">3 Solid fins</button></div></div>
+    <div class="card"><h2>Explode</h2><input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode"></div>
+    <div class="card"><h2>Worth a look</h2><ul>
+      <li>The PSU is 150 mm wide, so the pillar is moved left of centre to fit it beside the pillar under the tray.</li>
+      <li>Three handle styles to compare: pick one under Handle style. Each is a single continuous form that also makes the tray's edges.</li>
+      <li>The pillar is 62 mm wide and open at the back for cable routing, with tie bars across the opening and steel tie rods hidden in its side walls. Tick "See inside the pillar".</li>
+      <li>The left shelves are now about 71 mm wide, with curved gussets underneath.</li>
+      <li>The second GPU is left out for now. The right outer wall gets four hidden M4 nut pockets, so a GPU bracket can bolt on later without reprinting anything. Tick it to preview.</li>
+      <li>Shelf heights, pillar shape and corner radii are all easy to change.</li>
+    </ul></div>
+  </aside>
+</div>
+<script>
+window.addEventListener('error',e=>{const l=document.getElementById('load'); if(l) l.textContent='The 3D view could not start: '+(e.message||'script error');});
+window.addEventListener('unhandledrejection',e=>{const l=document.getElementById('load'); if(l) l.textContent='The 3D view could not start: '+(e.reason&&e.reason.message||e.reason);});
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+{
+const THREE = await import('three');
+const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
+const {RoomEnvironment} = await import('three/addons/environments/RoomEnvironment.js');
+const {RoundedBoxGeometry} = await import('three/addons/geometries/RoundedBoxGeometry.js');
+
+const view = document.getElementById('view'), tip = document.getElementById('tip'), info = document.getElementById('info'), load = document.getElementById('load');
+let renderer, webgl = true;
+try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+catch(err){ webgl = false; renderer = {domElement:document.createElement('canvas'), shadowMap:{}, setPixelRatio(){}, setSize(){}, setAnimationLoop(){}, render(){}}; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+if(webgl) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(30, 1, 5, 8000); cam.up.set(0,0,1);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.target.set(0,0,230);
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(500,700,1100); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-500,right:500,top:500,bottom:-500,near:100,far:3000});
+scene.add(sun, new THREE.HemisphereLight(0xffffff,0x8a8a8a,0.55));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(5000,5000), new THREE.ShadowMaterial({opacity:0.16})); floor.position.z = -4; floor.receiveShadow = true; scene.add(floor);
+
+const alu = (c=0xcfd2d6) => new THREE.MeshStandardMaterial({color:c, metalness:0.72, roughness:0.3});
+const M = { alu: alu(), dark: new THREE.MeshStandardMaterial({color:0x1c1d20, metalness:.3, roughness:.55}), gsil: new THREE.MeshStandardMaterial({color:0xa9acb0, metalness:.9, roughness:.25}),
+  pcb: new THREE.MeshStandardMaterial({color:0x26282b, roughness:.7}), rubber: new THREE.MeshStandardMaterial({color:0x111111, roughness:.9}),
+  orange: new THREE.MeshStandardMaterial({color:0xf26a1b, roughness:.4}), hole: new THREE.MeshStandardMaterial({color:0x08090a, roughness:1}) };
+
+// rounded rectangle shape (0..w, 0..h) and extruded slab with soft bevel
+function rr(w,h,r){ r=Math.min(r,w/2-.01,h/2-.01); const s=new THREE.Shape(); s.moveTo(r,0); s.lineTo(w-r,0); s.absarc(w-r,r,r,-Math.PI/2,0); s.lineTo(w,h-r); s.absarc(w-r,h-r,r,0,Math.PI/2); s.lineTo(r,h); s.absarc(r,h-r,r,Math.PI/2,Math.PI); s.lineTo(0,r); s.absarc(r,r,r,Math.PI,1.5*Math.PI); return s; }
+function slabGeo(w,h,t,r,bev){ bev = Math.min(bev ?? 1.5, t/2-.01); const g = new THREE.ExtrudeGeometry(rr(w,h,r),{depth:t-2*bev,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev*.9,bevelSegments:4,curveSegments:24}); g.translate(-w/2,-h/2,bev-t/2); return g; }
+// perforated slab: whole circular holes only, centred grid
+function perfTex(w,h,d=5,pitch=8,margin=8){
+  const s=4,c=document.createElement('canvas'); c.width=Math.max(8,Math.round(w*s)); c.height=Math.max(8,Math.round(h*s));
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.fillStyle='#000';
+  const nx=Math.floor((w-2*margin-d)/pitch)+1, ny=Math.floor((h-2*margin-d)/pitch)+1;
+  if(nx>0&&ny>0){ const ox=(w-(nx-1)*pitch)/2, oy=(h-(ny-1)*pitch)/2; for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){g.beginPath();g.arc((ox+i*pitch)*s,c.height-(oy+j*pitch)*s,d/2*s,0,7);g.fill();} }
+  const t=new THREE.CanvasTexture(c); t.repeat.set(1/w,1/h); return t; }
+function slab(w,h,t,r,perf=false,mat=M.alu,bev){
+  const g = slabGeo(w,h,t,r,bev);
+  if(!perf) return new THREE.Mesh(g,mat);
+  const m = mat.clone(); m.alphaMap = perfTex(w,h); m.alphaTest = .5; m.side = THREE.DoubleSide;
+  // ExtrudeGeometry: group 0 = caps (uv in mm from the shape), group 1 = sides
+  return new THREE.Mesh(g,[m,mat]);
+}
+const rbox=(x,y,z,r,mat)=>new THREE.Mesh(new RoundedBoxGeometry(x,y,z,4,Math.min(r,x/2-.01,y/2-.01,z/2-.01)),mat);
+const at=(o,x,y,z)=>(o.position.set(x,y,z),o);
+const cylZ=(r,h,mat,seg=32)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat); m.rotation.x=Math.PI/2; return m;};
+const cylY=(r,h,mat,seg=32)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat);
+// vertical panel helpers: slab lies in XY by default; rotate to stand up
+const basis=(a,b,c)=>new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a,b,c));
+const standX = o => (o.quaternion.copy(basis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0))), o);   // w along Y, h along Z
+const standY = o => (o.quaternion.copy(basis(new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,-1,0))), o);  // w along X, h along Z
+
+const parts=[]; const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function part(id,name,grp,obj,note,ex=V()){ obj.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.userData.part=id;}}); const p={id,name,grp,obj,note,ex,base:obj.position.clone()}; parts.push(p); return p; }
+const root=new THREE.Group(); scene.add(root);
+const TILT=THREE.MathUtils.degToRad(-15), TRAY_Z=338;
+const tray=new THREE.Group(); tray.position.z=TRAY_Z; tray.rotation.x=TILT; root.add(tray);
+const add=(parent,p)=>(parent.add(p.obj),p.base.copy(p.obj.position),p);
+
+// ---------------- pedestal (world, base underside at z=0)
+const PX0=-77, PX1=-15, PW=PX1-PX0, PXC=(PX0+PX1)/2, PD=140;      // pillar 62 x 140, left of centre (rev C, was 48)
+{ const g=new THREE.Group(); g.add(at(slab(300,256,14,40),0,0,7));
+  for(const [x,y] of [[-125,-102],[125,-102],[-125,102],[125,102]]) g.add(at(cylZ(11,5,M.rubber),x,y,-2.5));
+  add(root,part('base','Base','print',g,'300 × 256, large G5-style corner radii. Sits inside the tray footprint.',V(0,0,-70))); }
+{ const g=new THREE.Group();   // vertical pillar: extrude along Z, so build from a rounded footprint
+  // U-section, open at the back: 10 mm side walls (tie rods inside them), 6 mm front wall
+  const foot=roundedPoly([[0,0],[0,PD],[PW,PD],[PW,0],[PW-10,0],[PW-10,PD-6],[10,PD-6],[10,0]],[3,22,22,3,2,6,6,2]);
+  const geo=new THREE.ExtrudeGeometry(foot,{depth:272,bevelEnabled:true,bevelThickness:4,bevelSize:1.6,bevelSegments:5,curveSegments:24});
+  M.pil=alu(); M.pil.side=THREE.DoubleSide; geo.translate(-PW/2,-PD/2,14+4); const m=new THREE.Mesh(geo,M.pil); m.position.x=PXC; g.add(m);
+  for(const z of [70,178,262]) g.add(at(rbox(PW-18,8,6,3,M.alu),PXC,-PD/2+6,z));   // tie bars across the open back: stiffen the U and give cable-tie points
+  add(root,part('pillar','Main pillar','print',g,'62 × 140 U-section spine, open at the back so cables can be laid in and organised. 10 mm side walls carry the steel tie rods; three tie bars across the opening stiffen it and double as cable-tie points. Printed standing up.',V(0,0,0))); }
+// tie rods: hidden unless "See inside the pillar" is on
+{ const g=new THREE.Group(), rodM=new THREE.MeshStandardMaterial({color:0x8d9196,metalness:.9,roughness:.35});
+  for(const x of [PXC-PW/2+5,PXC+PW/2-5]){ g.add(at(cylZ(2.5,300,rodM,16),x,20,152));
+    for(const z of [6,300]) g.add(at(cylZ(4.6,3.6,rodM,6),x,20,z)); }
+  const p=add(root,part('rods','M5 tie rods','struct',g,'Two M5 threaded rods run from nut pockets under the base, up through the pillar, into the tray dock. Tightened, they clamp every printed layer in compression, and they carry the whole case if you lift it by the handle. They run inside the pillar side walls, out of the cable channel.',V(0,0,0)));
+  p.obj.visible=false; }
+// control panel on the pillar front face
+{ const g=new THREE.Group(), y=PD/2, zc=215;
+  g.add(at(rbox(38,4,120,8,M.dark),PXC,y+1,zc), at(rbox(34,3,116,7,alu(0xdadde1)),PXC,y+3,zc));
+  const guard=at(rbox(18,16,26,5,M.orange),PXC,y+11,zc+40); g.add(guard, at(cylY(2.2,12,M.gsil),PXC,y+8,zc+40));
+  const b=at(cylY(8,5,M.gsil),PXC,y+5,zc+12); g.add(b);
+  g.add(at(rbox(9,2,3.5,1.5,M.hole),PXC,y+4.6,zc-12), at(rbox(13,2,5.5,1,M.hole),PXC,y+4.6,zc-30), at(cylY(3,2,M.hole),PXC,y+4.6,zc-48));
+  add(root,part('panel','Front control panel','print',g,'Recessed in the pillar face: orange guarded ARM, silver START, USB-C, USB-A, 3.5 mm. No lighting.',V(0,90,0))); }
+// left shelves cantilevered off the pillar
+const LX0=-150, LX1=PX0-2, LW=LX1-LX0, SD=236, SY=-8;
+function leftShelf(z,id,name){
+  const g=new THREE.Group(), cx=(LX0+LX1)/2;
+  g.add(at(slab(LW,SD,4,14,true),cx,SY,z));
+  g.add(at(standX(slab(SD,46,4,12,true)),LX0+2,SY,z+23-2));
+  g.add(at(standY(slab(LW,46,4,12,true)),cx,SY-SD/2+2,z+23-2));
+  // curved gusset under the floor, against the pillar
+  const Rg=26, sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(Rg,0); sh.absarc(Rg,Rg,Rg,-Math.PI/2,-Math.PI,true); sh.lineTo(0,0);
+  const gg=new THREE.ExtrudeGeometry(sh,{depth:SD-40,bevelEnabled:false,curveSegments:24}); const gm=new THREE.Mesh(gg,M.alu);
+  gm.quaternion.copy(basis(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(0,-1,0))); at(gm,LX1+2,SY+(SD-40)/2,z-2); g.add(gm);
+  // root flange against the pillar with two flush M4 button heads
+  g.add(at(standX(slab(SD-30,46,5,10)),LX1-2.5,SY,z+25));
+  for(const dy of [-60,60]){ const b=cylY(4.5,1.2,M.gsil); b.rotation.z=Math.PI/2; g.add(at(b,LX1-5.4,SY+dy,z+36)); }
+  return add(root,part(id,name,'print',g,'Hangs off the pillar. The curved gusset underneath takes the weight against the pillar wall, and the root flange bolts through with two M4 into captive nuts inside the pillar. Perforated floor, outer side and rear walls, open front.',V(-110,0,0)));
+}
+leftShelf(70,'shL1','Left shelf, lower'); leftShelf(178,'shL2','Left shelf, upper');
+// right unit: lower shelf + PSU shelf, tied by a perforated outer wall and rear wall
+const RX0=PX1+2, RX1=150, RW=RX1-RX0, RXC=(RX0+RX1)/2;
+{ const g=new THREE.Group();
+  g.add(at(slab(RW,SD,4,14,true),RXC,SY,40));
+  g.add(at(standX(slab(SD,118,4,14,true)),RX1-2,SY,14+59));
+  g.add(at(standY(slab(RW,118,4,14,true)),RXC,SY-SD/2+2,14+59));
+  add(root,part('shR1','Right lower shelf','print',g,'Open-front shelf between the base and the PSU shelf.',V(110,0,-30))); }
+{ const g=new THREE.Group(); const z=136;
+  g.add(at(slab(RW,SD,6,14,true),RXC,SY,z));
+  g.add(at(standX(slab(SD,44,4,12,true)),RX1-2,SY,z+22));
+  add(root,part('shR2','PSU shelf','print',g,'The PSU sits here, fan down over the perforated floor. Cables go straight up to the tray.',V(110,0,20))); }
+const PSU_X=RXC+2, PSU_Y=SY-30;
+{ const g=new THREE.Group(); g.add(at(rbox(150,150,86,4,M.dark),PSU_X,PSU_Y,139+43));
+  g.add(at(cylZ(62,1,M.gsil),PSU_X,PSU_Y,139.4));
+  for(let i=0;i<6;i++) g.add(at(rbox(14,3,8,1,M.hole),PSU_X-45+i*18,PSU_Y+75.6,139+60));
+  add(root,part('psu','MSI MPG A850GS PCIE5','pc',g,'150 × 150 × 86. Modular sockets face the front for short, tidy runs up to the board.',V(110,0,60))); }
+
+// ---------------- tray (tilted)
+{ const g=new THREE.Group();   // tray panel itself is built per handle style below
+  for(const x of [-100,100]) g.add(at(rbox(8,250,24,3,M.alu),x,0,-28));
+  for(const y of [-100,100]) g.add(at(rbox(320,8,24,3,M.alu),0,y,-28));
+  g.add(at(rbox(PW+20,160,44,14,M.alu),PXC,0,-38));
+  add(tray,part('tray','Motherboard tray','print',g,'340 × 290 × 16, tilted 15°, printed as left and right halves joined under the board. The handle roots flare out of its rim. The rounded block under it is the dock that sits on the pillar.',V(0,0,120))); }
+const foot=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(-170,-145,-41),V(170,-145,-41),V(170,145,-41),V(-170,145,-41)].map(v=>v.applyEuler(new THREE.Euler(TILT,0,0)).setZ(1))), new THREE.LineBasicMaterial({color:0xf26a1b}));
+foot.visible=false; scene.add(foot);
+
+// components on the tray
+{ const g=new THREE.Group(); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(305,244,1.6),M.pcb),0,0,10.8));
+  g.add(at(rbox(150,24,40,4,M.dark),-75,-110,31.6), at(rbox(60,34,28,4,M.gsil),-60,-80,25.6), at(rbox(42,150,14,4,M.gsil),110,30,18.6));
+  add(tray,part('mb','ASUS TUF GAMING B850-E WIFI','pc',g,'ATX 305 × 244 on 6 mm standoffs.',V(0,0,40))); }
+{ const g=new THREE.Group(); for(const y of [40,52]) g.add(at(rbox(133,7,35,1.5,M.dark),-51,y,29));
+  add(tray,part('ram','T-Force DDR5 32 GB','pc',g,'Two sticks.',V(0,0,70))); }
+{ const g=new THREE.Group(); g.add(at(rbox(114,77,159,3,M.gsil),-51,-28,18+79.5));
+  for(const s of [-1,1]) g.add(at(rbox(120,25,120,6,M.dark),-51,-28+s*51,18+90));
+  g.add(at(rbox(114,77,4,2,M.dark),-51,-28,175));
+  add(tray,part('cool','Cooler Master Hyper 612 APEX','pc',g,'127 × 114 × 159, fans blowing toward the rear I/O.',V(0,0,110))); }
+{ const g=new THREE.Group(); g.add(at(rbox(38,285,112,6,M.gsil),35,20.5,70));
+  g.add(at(rbox(39,105,100,6,M.dark),35,-45,70), at(rbox(39,78,100,6,M.dark),35,112,70), at(rbox(36,2,120,1,M.gsil),35,-123,62));
+  add(tray,part('gpu','RTX 3080 Founders Edition','pc',g,'285 × 112, runs front to back with its bracket on the rear edge.',V(0,0,170))); }
+
+
+// ---------------- optional second GPU on the right side (world)
+{ const g=new THREE.Group(), x0=154, L=242, Hh=112, Tk=40, zc=22+Hh/2, yc=SY+2;
+  // card: backplate faces the wall, fans face outward (+X)
+  g.add(at(rbox(Tk,L,Hh,6,M.dark),x0+Tk/2+4,yc,zc));
+  for(const dy of [-58,58]){ const f=cylZ(42,2,M.gsil); f.quaternion.copy(basis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0))); g.add(at(f,x0+Tk+4.5,yc+dy,zc)); }
+  g.add(at(rbox(3,2,122,1,M.gsil),x0+22,yc-L/2-1,zc-4));
+  add(root,part('gpu2','Second GPU (RTX 3060 12 GB size)','gpu2',g,'About 242 × 112 × 40. Mounted on the outside of the right shelf wall, fans facing open air.',V(80,0,0))); }
+{ const g=new THREE.Group(), x=150, yc=SY+2;
+  for(const z of [18,138]) g.add(at(rbox(10,250,8,3,M.alu),x+5,yc,z));
+  g.add(at(rbox(10,8,128,3,M.alu),x+5,yc-129,78), at(rbox(10,8,128,3,M.alu),x+5,yc+129,78));
+  add(root,part('gpu2mount','Side GPU bracket','gpu2',g,'Printed frame that bolts to the right shelf wall and holds the card by its PCIe bracket and lower edge.',V(50,0,0))); }
+{ const g=new THREE.Group(); const pts=[V(110,-40,330),V(150,-60,240),V(172,-110,170),V(176,-122,95)];
+  const curve=new THREE.CatmullRomCurve3(pts); const rib=new THREE.Mesh(new THREE.TubeGeometry(curve,40,5,6,false),new THREE.MeshStandardMaterial({color:0x2b2c30,roughness:.6}));
+  rib.scale.set(1,1,1); g.add(rib);
+  const pc=new THREE.CatmullRomCurve3([V(80,-60,180),V(150,-80,190),V(185,-40,160),V(194,0,134)]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(pc,40,4,8,false),new THREE.MeshStandardMaterial({color:0xb9bcc0,metalness:.4,roughness:.5})));
+  add(root,part('riser','Riser + 8-pin power','gpu2',g,'Dark: PCIe riser (data only). Silver: separate PCIe 8-pin from the PSU. Routing is indicative.',V(60,0,0))); }
+
+function roundedPoly(pts,rad,holeOf){ // pts [[y,z]...], rad per corner; returns Shape or Path
+  const sh=holeOf?new THREE.Path():new THREE.Shape(), n=pts.length, P=i=>pts[(i+n)%n];
+  const cut=(a,b,r)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy); return [a[0]+dx/L*r,a[1]+dy/L*r];};
+  for(let i=0;i<n;i++){ const r=rad[i], c=P(i), a=cut(c,P(i-1),r), b=cut(c,P(i+1),r);
+    if(i===0) sh.moveTo(...a); else sh.lineTo(...a); if(r>0) sh.quadraticCurveTo(c[0],c[1],b[0],b[1]); }
+  sh.closePath(); return sh; }
+const legY=z=>-88.6+0.4*(z-70.9);                 // V10.4 leg axis (tray frame)
+const DL=new THREE.Vector3(0,0.371,0.928), XH=new THREE.Vector3(1,0,0);
+// generic sweep along sampled points with an explicit 'thickness' axis per point; e: 1 = ellipse, .5 = squircle, .25 = boxy
+function sweepA(S,a,b,e,mat,closed=false,cap=0){
+  const n=S.length, seg=48, pos=[], idx=[]; const rings=[];
+  const T=i=>{ const p0=S[closed?(i-1+n)%n:Math.max(0,i-1)].p, p1=S[closed?(i+1)%n:Math.min(n-1,i+1)].p; return p1.clone().sub(p0).normalize(); };
+  const ring=(p,t,A,k)=>{ const Ap=A.clone().addScaledVector(t,-A.dot(t)).normalize(), B=new THREE.Vector3().crossVectors(t,Ap);
+    for(let j=0;j<seg;j++){ const th=j/seg*Math.PI*2, c=Math.cos(th), sn=Math.sin(th), u=a*k*Math.sign(c)*Math.abs(c)**e, v=b*k*Math.sign(sn)*Math.abs(sn)**e;
+      pos.push(p.x+Ap.x*u+B.x*v, p.y+Ap.y*u+B.y*v, p.z+Ap.z*u+B.z*v); } rings.push(1); };
+  if(cap){ const t=T(0); for(let k=6;k>=1;k--){ const f=k/6*Math.PI/2; ring(S[0].p.clone().addScaledVector(t,-cap*Math.sin(f)),t,S[0].A,Math.max(.02,Math.cos(f))); } }
+  for(let i=0;i<n;i++) ring(S[i].p,T(i),S[i].A,1);
+  if(cap){ const t=T(n-1); for(let k=1;k<=6;k++){ const f=k/6*Math.PI/2; ring(S[n-1].p.clone().addScaledVector(t,cap*Math.sin(f)),t,S[n-1].A,Math.max(.02,Math.cos(f))); } }
+  const N=rings.length;
+  for(let i=0;i<(closed?N:N-1);i++){ const i1=(i+1)%N; for(let j=0;j<seg;j++){ const a0=i*seg+j, a1=i*seg+(j+1)%seg, b0=i1*seg+j, b1=i1*seg+(j+1)%seg; idx.push(a0,b0,a1, a1,b0,b1); } }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  const m=mat.clone(); m.side=THREE.DoubleSide; return new THREE.Mesh(g,m); }
+// path shared by styles 1 and 2: right rail (front to back) -> rolled curl at the rear -> leaning leg -> crossbar -> mirror
+function bandHalf(X,front,yShift=-20,Rc=20,Rt=40,zr=-8){
+  const S=[], P=(x,y,z,A)=>S.push({p:new THREE.Vector3(x,y,z),A:A.clone()}), L=z=>legY(z)+yShift;
+  const ye=-120.16+yShift+1.476*Rc, cy=ye, cz=zr+Rc;     // curl circle centre
+  for(let y=front;y>ye;y-=5) P(X,y,zr,XH);
+  for(let k=0;k<=22;k++){ const f=-Math.PI/2-k/22*(111.8*Math.PI/180); P(X,cy+Rc*Math.cos(f),cz+Rc*Math.sin(f),XH); }
+  const zE=cz+Rc*Math.sin(-Math.PI/2-111.8*Math.PI/180), w0=(zE+16)/0.928, wt=(196+16)/0.928, base=L(-16)-0.371*0;
+  const Q=(u,w)=>new THREE.Vector3(u,base+0.371*w,-16+0.928*w);
+  for(let w=w0+5;w<wt-Rt;w+=6){ const q=Q(X,w); P(q.x,q.y,q.z,XH); }
+  for(let k=0;k<=16;k++){ const a=k/16*Math.PI/2, q=Q(X-Rt+Rt*Math.cos(a), wt-Rt+Rt*Math.sin(a)); const A=XH.clone().multiplyScalar(Math.cos(a)).addScaledVector(DL,Math.sin(a)); P(q.x,q.y,q.z,A); }
+  for(let u=X-Rt-6;u>0;u-=6){ const q=Q(u,wt); P(q.x,q.y,q.z,DL); }
+  return S; }
+function mirrorJoin(S){ const M2=S.slice().reverse().map(o=>({p:new THREE.Vector3(-o.p.x,o.p.y,o.p.z),A:new THREE.Vector3(-o.A.x,o.A.y,o.A.z)}));
+  // centre point shared
+  return S.concat([{p:new THREE.Vector3(0,S[S.length-1].p.y,S[S.length-1].p.z),A:S[S.length-1].A.clone()}]).concat(M2); }
+const HV=[];   // handle-style parts
+function style(n,id,name,note,objs,trayObj){
+  const g=new THREE.Group(); objs.forEach(o=>g.add(o)); const p=add(tray,part(id,name,'handle',g,note,V(0,0,90))); p.hv=n; HV.push(p);
+  const tg=new THREE.Group(); tg.add(trayObj); const q=add(tray,part(id+'t','Motherboard tray','print',tg,'Tray panel for this handle style.',V(0,0,120))); q.hv=n; q.hvTray=true; HV.push(q); }
+const trayPanel=(y0,y1,w=316,r=2)=>at(slab(w,y1-y0,16,r,false,M.alu,3),0,(y0+y1)/2,-8);
+// 1: flat band - one bent strip, rail along each tray side that rolls up at the back into the leg and crossbar
+style(1,'hs1','Handle style 1: flat band','One continuous flat band (14 × 30 mm, softly rounded edges). It forms the tray sides, rolls up at the back into the legs and runs across as the crossbar, like a single bent strip of aluminium.',
+  [sweepA(mirrorJoin(bandHalf(163.2,143)),7,15,.22,M.alu,false,5)], trayPanel(-131,145));
+// 2: one tube - closed loop: around the tray edge, up at the back into the handle and back down
+{ const R=bandHalf(163.2,143), L2=mirrorJoin(R), loop=L2.slice();
+  const fr=[]; for(let k=0;k<=12;k++){ const a=Math.PI-k/12*Math.PI/2; fr.push({p:new THREE.Vector3(-143.2+20*Math.cos(a),143+20*Math.sin(a),-8),A:XH}); }
+  for(let x=-137;x<137;x+=6) fr.push({p:new THREE.Vector3(x,163,-8),A:XH});
+  for(let k=0;k<=12;k++){ const a=Math.PI/2-k/12*Math.PI/2; fr.push({p:new THREE.Vector3(143.2+20*Math.cos(a),143+20*Math.sin(a),-8),A:XH}); }
+  style(2,'hs2','Handle style 2: one tube','A single 22 mm tube in one closed loop: it frames all four tray edges, rolls up at the back into the legs and crossbar, and comes back down. No ends, no joints.',
+    [sweepA(loop.concat(fr),11,11,1,M.alu,true)], trayPanel(-131,160,316,14)); }
+// 3: solid fins - the side frames filled in, a sculpted fin per side, flat crossbar of the same section
+function finShape(){ const s=new THREE.Shape(), top=165, fF=legY(top)+13.45, fR=legY(top)-13.45, rr0=legY(6)-13.45;
+  s.moveTo(-138,-14); s.lineTo(138,-14); s.quadraticCurveTo(143,-14,143,-9); s.lineTo(143,1); s.quadraticCurveTo(143,6,138,6); s.lineTo(118,6);
+  s.bezierCurveTo(40,8, fF-0.371*70,top-0.928*70, fF,top); s.lineTo(fR,top);
+  s.lineTo(rr0+0.371*6/0.928*0+4,10); s.quadraticCurveTo(rr0,6,rr0-8,6); s.lineTo(-138,6); s.quadraticCurveTo(-143,6,-143,1); s.lineTo(-143,-9); s.quadraticCurveTo(-143,-14,-138,-14); return s; }
+function fin(sx){ const th=13.6, bev=2.2, g=new THREE.ExtrudeGeometry(finShape(),{depth:th-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.9,bevelSegments:5,curveSegments:32});
+  const m=new THREE.Mesh(g,M.alu); m.quaternion.copy(basis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0))); m.position.x= sx>0?170-th+bev:-170+bev; return m; }
+{ const S=[], Rt=40, X=163.2, w0=(70+16)/0.928, wt=(196+16)/0.928, Q=(u,w)=>new THREE.Vector3(u,-123.4+0.371*w,-16+0.928*w), P=(q,A)=>S.push({p:q,A:A.clone()});
+  for(let w=w0;w<wt-Rt;w+=6) P(Q(-X,w),XH.clone().negate());
+  for(let k=0;k<=16;k++){ const a=Math.PI-k/16*Math.PI/2; P(Q(X*0-X+Rt+Rt*Math.cos(a)*1,wt-Rt+Rt*Math.sin(a)), XH.clone().multiplyScalar(Math.cos(a)).addScaledVector(DL,Math.sin(a))); }
+  for(let u=-X+Rt+6;u<X-Rt;u+=6) P(Q(u,wt),DL);
+  for(let k=0;k<=16;k++){ const a=Math.PI/2-k/16*Math.PI/2; P(Q(X-Rt+Rt*Math.cos(a),wt-Rt+Rt*Math.sin(a)), XH.clone().multiplyScalar(Math.cos(a)).addScaledVector(DL,Math.sin(a))); }
+  for(let w=wt-Rt-6;w>=w0;w-=6) P(Q(X,w),XH);
+  const bar=sweepA(S,6.8,14.6,.25,M.alu); bar.material.polygonOffset=true; bar.material.polygonOffsetFactor=2; bar.material.polygonOffsetUnits=2;
+  style(3,'hs3','Handle style 3: solid fins','Each side is one solid sculpted fin that is also the tray side edge: it rises from the front in a long concave curve into the leaning leg, and a flat crossbar of the same section joins the two at the top.',
+    [fin(1),fin(-1),bar], trayPanel(-145,145)); }
+let HSTYLE=+((location.hash.match(/h(\d)/)||[])[1]||3);
+if(webgl) load.remove(); else load.textContent='WebGL is turned off in this browser, so the 3D view cannot draw.';
+
+// ---------------- UI
+const byId=Object.fromEntries(parts.map(p=>[p.id,p]));
+const setGroup=(fn,on)=>parts.filter(fn).forEach(p=>p.obj.visible=on);
+setGroup(p=>p.grp==='gpu2',false);
+document.getElementById('t-pc').onchange=e=>setGroup(p=>p.grp==='pc',e.target.checked);
+const tH=document.getElementById('t-handle'), tT=document.getElementById('t-tray');
+function applyH(){ HV.forEach(p=>p.obj.visible = p.hv===HSTYLE && (p.hvTray?tT.checked:tH.checked)); document.querySelectorAll('[data-h]').forEach(b=>b.style.borderColor=(+b.dataset.h===HSTYLE)?'var(--ink)':''); }
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{HSTYLE=+b.dataset.h; applyH();});
+tH.onchange=applyH;
+tT.onchange=e=>{setGroup(p=>p.id==='tray',e.target.checked); applyH();};
+applyH();
+document.getElementById('t-gpu2').onchange=e=>setGroup(p=>p.grp==='gpu2',e.target.checked);
+document.getElementById('t-xray').onchange=e=>{const on=e.target.checked; setGroup(p=>p.grp==='struct',on); M.pil.transparent=on; M.pil.opacity=on?.22:1; M.pil.depthWrite=!on; M.pil.needsUpdate=true;};
+document.getElementById('t-foot').onchange=e=>foot.visible=e.target.checked;
+document.getElementById('all').onclick=()=>{parts.forEach(p=>p.obj.visible=p.grp!=='struct'||document.getElementById('t-xray').checked); ['t-pc','t-handle','t-tray','t-gpu2'].forEach(i=>document.getElementById(i).checked=true); setGroup(p=>p.grp==='gpu2',true); applyH();};
+const exEl=document.getElementById('ex'); exEl.oninput=()=>{const k=+exEl.value; parts.forEach(p=>p.obj.position.copy(p.base).addScaledVector(p.ex,k));};
+const views={iso:[820,980,720],front:[0,1450,300],left:[-1450,0,300],right:[1450,0,300],rear:[-500,-1250,620],top:[0,1,1650]};
+let tween=null;
+function go(v){ const from=cam.position.clone(), to=new THREE.Vector3(...views[v]), t0=performance.now(), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tween=t=>{const k=reduce?1:Math.min(1,(t-t0)/650), e=k<.5?2*k*k:1-(-2*k+2)**2/2; cam.position.lerpVectors(from,to,e); ctl.target.set(0,0,230); if(k>=1) tween=null;}; }
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+cam.position.set(...views.iso);
+const ray=new THREE.Raycaster(), mp=new THREE.Vector2(); let hov=null;
+function pick(e){ const r=renderer.domElement.getBoundingClientRect(); mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mp,cam);
+  const ms=[]; parts.forEach(p=>{if(p.obj.visible) p.obj.traverse(o=>{if(o.isMesh) ms.push(o)});}); const h=ray.intersectObjects(ms,false)[0]; return h?h.object.userData.part:null; }
+function glow(id,on){ if(!id) return; byId[id].obj.traverse(o=>{ if(!o.isMesh) return; if(on){ o.userData.m0??=o.material; o.material=(Array.isArray(o.userData.m0)?o.userData.m0:[o.userData.m0]).map(m=>{const c=m.clone(); c.emissive=new THREE.Color(0x3a5f8a); c.emissiveIntensity=.3; return c;}); } else if(o.userData.m0) o.material=o.userData.m0; }); }
+renderer.domElement.addEventListener('pointermove',e=>{const id=pick(e), r=view.getBoundingClientRect();
+  if(id){tip.style.display='block'; tip.textContent=byId[id].name; tip.style.left=(e.clientX-r.left+14)+'px'; tip.style.top=(e.clientY-r.top+14)+'px';} else tip.style.display='none';
+  if(id!==hov){glow(hov,false); hov=id; glow(id,true);} });
+renderer.domElement.addEventListener('pointerleave',()=>{tip.style.display='none'; glow(hov,false); hov=null;});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+renderer.domElement.addEventListener('click',e=>{const id=pick(e); if(id) info.innerHTML=`<b>${esc(byId[id].name)}</b>${esc(byId[id].note)}`;});
+renderer.domElement.addEventListener('dblclick',e=>{const id=pick(e); if(!id) return; parts.forEach(p=>p.obj.visible=p.id===id);});
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();}); ro.observe(view);
+renderer.setAnimationLoop(t=>{if(tween) tween(t); ctl.update(); renderer.render(scene,cam);});
+}
+</script>
+</body>
+</html>

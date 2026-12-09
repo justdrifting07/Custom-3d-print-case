@@ -1,0 +1,165 @@
+{
+  "mass_kg": 9.15,
+  "approx_cg_mm_unrotated_assumption": [
+    -7.524590163934427,
+    -23.628415300546454,
+    9.98360655737705
+  ],
+  "dock_rear_clearance_to_PSU_mm": 29,
+  "PSU_rear_overhang_mm": 88,
+  "tray_nozzle_left_nominal_margin_mm": 5,
+  "candidate_holes_mm": [
+    [
+      -135.89000000000001,
+      -111.76
+    ],
+    [
+      -57.150000000000006,
+      -111.76
+    ],
+    [
+      -11.430000000000007,
+      -111.76
+    ],
+    [
+      146.04999999999998,
+      -88.9
+    ],
+    [
+      -135.89000000000001,
+      43.17999999999999
+    ],
+    [
+      -11.430000000000007,
+      43.17999999999999
+    ],
+    [
+      146.04999999999998,
+      43.17999999999999
+    ],
+    [
+      -135.89000000000001,
+      115.56999999999998
+    ],
+    [
+      -11.430000000000007,
+      115.56999999999998
+    ],
+    [
+      146.04999999999998,
+      115.56999999999998
+    ]
+  ],
+  "parts": {
+    "01_ATX_candidate_fit_gauge": {
+      "valid": true,
+      "volume_mm3": 55841.298727953465,
+      "bounds_mm": [
+        305.06000020000016,
+        244.0000002000002,
+        2.0029372398887846
+      ]
+    },
+    "02_fastener_coupon": {
+      "valid": true,
+      "volume_mm3": 41450.68062558743,
+      "bounds_mm": [
+        90.00000020000004,
+        40.000000200000045,
+        12.003147028452222
+      ]
+    },
+    "03_tray_blank_NOT_RELEASED": {
+      "valid": true,
+      "volume_mm3": 1936509.8746934114,
+      "bounds_mm": [
+        320.0223776467713,
+        280.02237764677125,
+        40.01468539944368
+      ]
+    },
+    "04_PSU_corner_cradle_NOT_RELEASED": {
+      "valid": true,
+      "volume_mm3": 74879.99999999997,
+      "bounds_mm": [
+        174.00000020000007,
+        174.00000020000007,
+        32.000000200000024
+      ]
+    },
+    "05_front_arm_-1_NOT_RELEASED": {
+      "valid": true,
+      "volume_mm3": 42083.999999999985,
+      "bounds_mm": [
+        14.000000200000045,
+        200.00000020000004,
+        125.00000020000004
+      ]
+    },
+    "05_front_arm_1_NOT_RELEASED": {
+      "valid": true,
+      "volume_mm3": 42083.999999999985,
+      "bounds_mm": [
+        14.000000200000045,
+        200.00000020000004,
+        125.00000020000004
+      ]
+    },
+    "06_handle_envelope_NOT_RELEASED": {
+      "valid": true,
+      "volume_mm3": 243608.31152058707,
+      "bounds_mm": [
+        338.62650943380686,
+        101.89969163053973,
+        205.8143536648162
+      ]
+    }
+  },
+  "mesh_checks": {
+    "05_front_arm_-1_NOT_RELEASED.stl": {
+      "watertight": true,
+      "volume_mm3": 42084.0
+    },
+    "02_fastener_coupon.stl": {
+      "watertight": true,
+      "volume_mm3": 41451.62163237461
+    },
+    "01_ATX_candidate_fit_gauge.stl": {
+      "watertight": true,
+      "volume_mm3": 55841.555292128796
+    },
+    "03_tray_blank_NOT_RELEASED.stl": {
+      "watertight": true,
+      "volume_mm3": 1936494.3616359627
+    },
+    "04_PSU_corner_cradle_NOT_RELEASED.stl": {
+      "watertight": true,
+      "volume_mm3": 74880.0
+    },
+    "05_front_arm_1_NOT_RELEASED.stl": {
+      "watertight": true,
+      "volume_mm3": 42084.0
+    },
+    "06_handle_envelope_NOT_RELEASED.stl": {
+      "watertight": true,
+      "volume_mm3": 243587.62218881922
+    }
+  },
+  "envelope_intersections_mm3": {
+    "05_front_arm_-1_NOT_RELEASED vs board": 0.0,
+    "05_front_arm_-1_NOT_RELEASED vs cooler": 0.0,
+    "05_front_arm_-1_NOT_RELEASED vs GPU": 0.0,
+    "05_front_arm_1_NOT_RELEASED vs board": 0.0,
+    "05_front_arm_1_NOT_RELEASED vs cooler": 0.0,
+    "05_front_arm_1_NOT_RELEASED vs GPU": 0.0,
+    "06_handle_envelope_NOT_RELEASED vs board": 0.0,
+    "06_handle_envelope_NOT_RELEASED vs cooler": 0.0,
+    "06_handle_envelope_NOT_RELEASED vs GPU": 0.0
+  },
+  "cg_world_estimate_mm": [
+    -7.524590163934427,
+    -17.109899678734713,
+    6.414681187501945
+  ],
+  "nominal_static_moment_about_dock_Nm": 1.6777673572050058
+}
