@@ -1,0 +1,24 @@
+{
+ "case": "docked6",
+ "E_MPa": 400.0,
+ "tilted": true,
+ "factor": 1.0,
+ "push_N": 0.0,
+ "max_deflection_mm": 0.4620305953702027,
+ "max_up_mm": 0.03273315489796423,
+ "worst_point": [
+  84.0,
+  -155.0,
+  6.0
+ ],
+ "vm_p99_MPa": 0.19294992693157556,
+ "vm_max_MPa": 0.6500469305430451,
+ "vm_max_at": [
+  139.5,
+  -72.5,
+  1.0
+ ],
+ "total_load_N": 42.991397698699075,
+ "label": "Docked + outriggers, sustained for years",
+ "n": 7
+}

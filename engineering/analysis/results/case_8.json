@@ -1,0 +1,24 @@
+{
+ "case": "docked6",
+ "E_MPa": 1200.0,
+ "tilted": true,
+ "factor": 1.0,
+ "push_N": 100.0,
+ "max_deflection_mm": 1.4798090603982108,
+ "max_up_mm": 0.12950703310390985,
+ "worst_point": [
+  153.0,
+  127.0,
+  14.0
+ ],
+ "vm_p99_MPa": 1.9309440646047418,
+ "vm_max_MPa": 8.35224904886435,
+ "vm_max_at": [
+  145.5,
+  65.5,
+  1.0
+ ],
+ "total_load_N": 142.99139769869905,
+ "label": "Docked + outriggers + 100 N corner push",
+ "n": 8
+}

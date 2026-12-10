@@ -1,4 +1,20 @@
+# Current instructions
+
+**2026-12-10:** print set 1 (tray R2 + rolled-ribbon handle) is ready; see [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md), [../print/README.md](../print/README.md) and [tray-analysis.md](tray-analysis.md). The "Open" list below predates it: the handle choice is settled (rolled ribbon), and the tray is no longer split.
+
+**Read [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md) first.** It supersedes outdated status and assembly claims below.
+
 # Handoff: where the case stands (2026-12-09)
+
+First printable release is the standalone populated tray. Its final pedestal must accept it with the motherboard installed. Follow the two-stage sequence in assembly-plan.md.
+
+Owner selected 01 Rolled ribbon. The concept now defaults to this style. Assumed 219 mm local crown height and 42 mm shoulder radius, with the crown midpoint vertically over the tray pivot and braces merging at half height. Appearance model only.
+
+Use [the proposed assembly plan](assembly-plan.md) for the next mechanical revision. It supersedes the rear tie bars and narrow cable opening described in the older concept below.
+
+For the printable rolled-ribbon tray, model the gauge-confirmed motherboard mounts from [measurements.md](measurements.md) using the owned 6 mm standoffs. Omit the unconfirmed historical ATX mounting point. Use [fasteners.md](fasteners.md) for the actual clearance bores, flush head-and-washer recesses and captive nut pockets in the mating parts. Size screw lengths against the assembled stack for full nut engagement and keep each driver accessible from one side. The revised M5 head recess is a design target awaiting a fit check. Apply the tray split, orientation and brim allowance from [printing.md](printing.md) before exporting print files.
+
+Rev E opens on paired front diagonals flowing into a flat transverse lip. The lip depth of 54 mm and thickness of 14 mm are styling assumptions. Appearance review pending. Rev D remains available for comparison as a folded tray with an integral grip. Owner review pending. The 22 mm bend radius, 23 mm crown and 3 mm edge rounds are assumed styling dimensions.
 
 ## How the owner wants to work
 

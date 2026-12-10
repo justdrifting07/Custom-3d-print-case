@@ -1,6 +1,23 @@
 # Decision log (newest first)
 
+## 2026-12-10
+- Owner: keep ChatGPT's rolled-ribbon handle exactly ("your designs were terrible"), build it into the final design, and print the motherboard tray first so the PC runs on a desk. The pedestal attaches later.
+- Tray R2: board holes match the fit gauge, and handle and dock points are frozen. **Added 2 outrigger dock points under the GPU end** after the analysis showed 3.5 mm long-term sag on 4 points (0.5 mm with 6).
+- Handle R1: 10 mm ribbon (concept 6) for flush M4 heads. Bolted sides plus an epoxied grip. M4 × 20, not 16, so the bolt passes fully through the nut.
+- Tray stays one piece (312 × 284 fits the 325 × 320 plate with a brim), so the earlier split-tray plan is dropped.
+
+Owner wants the motherboard tray first for operating the PC on a desk. Proposed outboard bench feet and side-access dock retainers permit transfer with electronics installed.
+
+Owner selected 01 Rolled ribbon. The concept now defaults to this style. Assumed 219 mm local crown height and 42 mm shoulder radius, with the crown midpoint vertically over the tray pivot and braces merging at half height. Appearance model only.
+
+Rev E adds the requested A-shaped sides and G5-style flat crown. The 54 × 14 mm lip section is provisional.
+
+Rev D proposes folding the tray into the handle to keep the sides flush throughout the bend. Appearance review pending.
+
 ## 2026-12-09
+- Owner prefers low-speed printing for a more even metallic silver finish on the tray and case.
+- Owner requires hand access through the rear of the support. Proposed a forward closed structural section, clear rear cable bay and base-supported outer PSU rail. See assembly-plan.md for print splits and service sequence.
+- Owner requested that the printable rolled-ribbon case incorporate the coupon-tested fastener fits and gauge-confirmed board mounts. See the print handoff for the outstanding M5 recess check.
 - **The handle went through four attempts, all rejected by the owner.** Don't repeat these:
   1. Load-bearing legs printed into widened tray halves, with flared roots. Owner: "looks even worse".
   2. Two new swept front and rear arches with flared roots. Owner: "ew".
