@@ -1,5 +1,7 @@
 # Current instructions
 
+**2026-12-10:** print set 1 (tray R2 + rolled-ribbon handle) is ready; see [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md), [../print/README.md](../print/README.md) and [tray-analysis.md](tray-analysis.md). The "Open" list below predates it: the handle choice is settled (rolled ribbon), and the tray is no longer split.
+
 **Read [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md) first.** It supersedes outdated status and assembly claims below.
 
 # Handoff: where the case stands (2026-12-09)

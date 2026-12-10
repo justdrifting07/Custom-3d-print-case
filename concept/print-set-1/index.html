@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tray R2 + rolled-ribbon handle</title>
+<style>
+/*
+VOICE: calm, precise, Apple product page meets engineering drawing.
+IDEA: a brushed-aluminium inspection bench: the model sits on a soft studio sweep.
+PICTURE: the live 3D assembly fills the first screen; controls sit in a quiet side rail.
+COLOUR and TYPE: aluminium greys, graphite ink, one orange accent (the ARM guard). Inter.
+LAYOUT: viewer left and large, rail right; stacks viewer-then-rail under 860px.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#15171a);--panel:light-dark(#ffffff,#1d2024);--ink:light-dark(#1b1d20,#e8eaed);--mute:light-dark(#5f656d,#9aa1aa);--line:light-dark(#d9dce0,#2c3036);--acc:#f26a1b;--ver:light-dark(#1f7a4d,#5fd39a);--est:light-dark(#9a6a00,#f0c15a);--ph:light-dark(#8a3b3b,#f19a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:0 max(3vw,16px) 24px}
+.view{position:relative;height:min(78vh,820px);min-height:420px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,light-dark(#ffffff,#2a2e34),light-dark(#d7dadf,#101215));border:1px solid var(--line)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;display:none;white-space:nowrap}
+.views{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:15px;margin:0 0 8px;font-weight:600}
+label.row{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer;font-size:14px}
+label.row input{width:18px;height:18px;accent-color:#6b7480}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid var(--line)}
+.tag{margin-left:auto;font-size:12px;font-weight:600}
+.v{color:var(--ver)}.e{color:var(--est)}.p{color:var(--ph)}
+input[type=range]{width:100%;accent-color:#6b7480;height:30px}
+#info{font-size:14px;min-height:96px}
+#info b{display:block;font-size:15px}
+#info .d{color:var(--mute)}
+.legend{font-size:13px;color:var(--mute);margin:0}
+.band{padding:8px max(3vw,16px) 36px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n{white-space:nowrap}
+.note{max-width:70ch;color:var(--mute);font-size:14px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.view{height:62vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"../lib/three.module.min.js","three/addons/":"../lib/addons/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Print set 1: motherboard tray + rolled-ribbon handle</h1>
+  <span class="sub">Real print meshes (tray R2, PCI post and retainer, handle sides and grip). PC parts are simple boxes. Shown flat on the desk, the way you'll run it first.</span>
+</header>
+<div class="wrap">
+  <div class="view" id="view">
+    <div id="load">Loading 3D viewer…</div>
+    <div id="tip"></div>
+    <div class="views">
+      <button data-v="iso">3/4</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button><button data-v="under">Underside</button><button id="tilt">Docked tilt</button>
+    </div>
+  </div>
+  <aside>
+    <div class="card"><h2>Selected part</h2><div id="info"><span class="d">Hover to identify a part. Click to select it, double-click to show only that part.</span></div><button id="all" style="margin-top:8px">Show everything</button></div>
+    <div class="card"><h2>Printed parts</h2><div id="g-print"></div></div>
+    <div class="card"><h2>PC components</h2><div id="g-pc"></div></div>
+    <div class="card"><h2>Explode</h2><input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode distance"></div>
+    <p class="legend"><span class="v">● print file</span> the exact STL in print/ · <span class="e">● measured</span> sizes from your measurements or a spec sheet · <span class="p">● box</span> stand-in shape only</p>
+  </aside>
+</div>
+<section class="band">
+  <table class="stack">
+    <thead><tr><th>Item</th><th>Size (mm)</th><th>Notes</th><th>Status</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <p class="note">Frame: X left/right (CPU end at −X), Y positive toward the front, Z up, deck underside at Z 0. "Docked tilt" leans the tray 15° the way it will sit on the pedestal later. The PCI retainer height is adjustable; it is drawn mid-slot.</p>
+</section>
+<script>
+window.addEventListener('error',e=>{const l=document.getElementById('load'); if(l) l.textContent='The 3D view could not start: '+(e.message||'script error');});
+window.addEventListener('unhandledrejection',e=>{const l=document.getElementById('load'); if(l) l.textContent='The 3D view could not start: '+(e.reason&&e.reason.message||e.reason);});
+</script>
+<script type="module">
+{
+const THREE = await import('three');
+const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
+const {RoomEnvironment} = await import('three/addons/environments/RoomEnvironment.js');
+const view = document.getElementById('view'), tip = document.getElementById('tip'), info = document.getElementById('info');
+let renderer, webgl = true;
+try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+catch(err){ webgl = false; renderer = {domElement:document.createElement('canvas'), shadowMap:{}, setPixelRatio(){}, setSize(){}, setAnimationLoop(){}, render(){}}; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+if(webgl) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(32, 1, 5, 6000); cam.up.set(0,0,1);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.target.set(0,0,90);
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(400,600,900); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-400,right:400,top:400,bottom:-400,near:100,far:2500});
+scene.add(sun, new THREE.HemisphereLight(0xffffff,0x888888,0.5));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000,4000), new THREE.ShadowMaterial({opacity:0.18}));
+floor.position.z = -0.5; floor.receiveShadow = true; scene.add(floor);
+const alu = () => new THREE.MeshStandardMaterial({color:0xc9ccd0, metalness:0.75, roughness:0.32});
+const M = { alu: alu(), black: new THREE.MeshStandardMaterial({color:0x1c1d20, metalness:0.3, roughness:0.55}),
+  gsil: new THREE.MeshStandardMaterial({color:0xa9acb0, metalness:0.9, roughness:0.25}),
+  pcb: new THREE.MeshStandardMaterial({color:0x2b2d30, metalness:0.2, roughness:0.7}) };
+const box=(x,y,z,mat)=>new THREE.Mesh(new THREE.BoxGeometry(x,y,z),mat);
+const cyl=(r,h,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat);m.rotation.x=Math.PI/2;return m;};
+const at=(o,x,y,z)=>(o.position.set(x,y,z),o);
+const parts=[];
+function part(id,name,group,obj,meta){ obj.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.userData.part=id;}});
+  const p={id,name,group,obj,meta,base:obj.position.clone(),ex:meta.ex||new THREE.Vector3()}; parts.push(p); return p; }
+const tray = new THREE.Group(); scene.add(tray);
+const add=p=>(tray.add(p.obj),p.base.copy(p.obj.position),p);
+const raw = await (await fetch('meshes.json')).json();
+const G={}; for(const n in raw){ let g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(raw[n].v,3)); g.setIndex(raw[n].f); g=g.toNonIndexed(); g.computeVertexNormals(); G[n]=g; }
+if(webgl) document.getElementById('load').remove(); else document.getElementById('load').textContent='WebGL is turned off in this browser, so the 3D view cannot draw. The part list below still works.';
+const mesh=n=>{const g=new THREE.Group(); g.add(new THREE.Mesh(G[n],M.alu)); return g;};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+add(part('tray','01 Motherboard tray R2','print',mesh('tray'),{d:'312 × 284 × 14',s:'v',note:'Print first. 9 board mounts match your fit gauge. Already holds the M4 captive-nut points for the handle (3 per side), the pedestal dock (4, with Ø10 locating seats) and 2 outrigger supports under the GPU end.'}));
+add(part('post','02 PCI bracket post','print',mesh('post'),{d:'29 × 28 × 135',s:'v',note:'Bolts to the tray with 2 × M4 from above into captive nuts. Holds the GPU bracket end.',ex:V(60,-60,0)}));
+add(part('ret','03 PCI retainer','print',mesh('retainer'),{d:'110 × 14 × 15',s:'v',note:'Slides up and down the post to clamp the GPU bracket tab. Drawn mid-travel.',ex:V(0,-50,60)}));
+add(part('sideL','04 Handle side, left','print',mesh('sideL'),{d:'10 × 266 × 203',s:'v',note:'Rail + leaning upright + front diagonal, one piece. 3 × M4×20 button heads, flush, into the tray captive nuts.',ex:V(-90,0,0)}));
+add(part('sideR','04 Handle side, right','print',mesh('sideR'),{d:'10 × 266 × 203',s:'v',note:'Mirror of the left side.',ex:V(90,0,0)}));
+add(part('grip','05 Handle grip','print',mesh('grip'),{d:'332 × 53 × 30',s:'v',note:'Rolled top. Bonds onto a tongue on each side upright (gel CA or 2-part epoxy). Cosmetic: do not lift the PC by it.',ex:V(0,0,90)}));
+{ const g=new THREE.Group(); g.add(at(box(304.8,243.84,1.6,M.pcb),0,0,20.8));
+  for(const [x,y] of [[-135.89,-111.76],[-11.43,-111.76],[146.05,-88.9],[-135.89,43.18],[-11.43,43.18],[146.05,43.18],[-135.89,115.57],[-11.43,115.57],[146.05,115.57]]) g.add(at(cyl(2.8,6,M.gsil),x,y,17));
+  add(part('mb','ASUS TUF B850-E WIFI','pc',g,{d:'305 × 244, on 6 mm standoffs',s:'e',note:'Board size from ASUS; hole pattern confirmed on your gauge print.',ex:V(0,0,40)})); }
+{ const g=new THREE.Group(); g.add(at(box(127,114,159,M.gsil),-61,-1,21.6+79.5));
+  add(part('cool','Hyper 612 APEX (box)','pc',g,{d:'127 × 114 × 159',s:'p',note:'Centred on your measured socket position (x −61, y −1). Real fin shape and orientation not drawn.',ex:V(0,0,110)})); }
+{ const g=new THREE.Group(); g.add(at(box(38,285,112,M.black),27+19,-122+142.5,21.6+12+56)); g.add(at(box(36,2,120,M.gsil),27+19,-123,21.6+56));
+  add(part('gpu','RTX 3080 FE (box)','pc',g,{d:'285 × 112 × 38',s:'p',note:'In the x16 slot you measured (x ≈ +27). Runs front to back with the bracket at the rear. About 34 mm overhangs the front edge of the tray.',ex:V(0,0,160)})); }
+const tags={v:['print file','v'],e:['measured','e'],p:['box','p']};
+for(const g of ['print','pc']) document.getElementById('g-'+g).innerHTML=parts.filter(p=>p.group===g).map(p=>`<label class="row"><input type="checkbox" checked data-id="${p.id}"><span class="sw" style="background:${p.group==='print'?'#c9ccd0':'#1c1d20'}"></span>${p.name}<span class="tag ${tags[p.meta.s][1]}">${tags[p.meta.s][0]}</span></label>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('tb').innerHTML=parts.map(p=>`<tr><td>${esc(p.name)}</td><td class="n">${esc(p.meta.d)}</td><td>${esc(p.meta.note)}</td><td class="${tags[p.meta.s][1]}">${tags[p.meta.s][0]}</td></tr>`).join('');
+const byId=Object.fromEntries(parts.map(p=>[p.id,p]));
+const sync=()=>document.querySelectorAll('input[data-id]').forEach(i=>i.checked=byId[i.dataset.id].obj.visible);
+document.querySelectorAll('input[data-id]').forEach(i=>i.addEventListener('change',()=>{byId[i.dataset.id].obj.visible=i.checked;}));
+document.getElementById('all').addEventListener('click',()=>{parts.forEach(p=>p.obj.visible=true);sync();});
+const exEl=document.getElementById('ex'); exEl.addEventListener('input',()=>{const k=+exEl.value; for(const p of parts) p.obj.position.copy(p.base).addScaledVector(p.ex,k);});
+let tilted=false; const tb=document.getElementById('tilt');
+tb.addEventListener('click',()=>{tilted=!tilted; tray.rotation.x=tilted?THREE.MathUtils.degToRad(-15):0; tray.position.z=tilted?60:0; tb.textContent=tilted?'Flat on desk':'Docked tilt';});
+const views={iso:[620,720,520],front:[0,1000,180],side:[1000,0,180],top:[0,1,1100],under:[300,500,-600]};
+let tween=null;
+function go(v){const from=cam.position.clone(),to=new THREE.Vector3(...views[v]),t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tween=t=>{const k=reduce?1:Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-(-2*k+2)**2/2; cam.position.lerpVectors(from,to,e); ctl.target.set(0,0,90); if(k>=1)tween=null;};}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+cam.position.set(...views.iso);
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(); let selId=null;
+function pick(e){const r=renderer.domElement.getBoundingClientRect(); mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mp,cam); const ms=[]; parts.forEach(p=>{if(p.obj.visible)p.obj.traverse(o=>{if(o.isMesh)ms.push(o)});});
+  const h=ray.intersectObjects(ms,false)[0]; return h?byId[h.object.userData.part]:null;}
+const show=p=>{info.innerHTML=p?`<b>${esc(p.name)}</b><span class="d">${esc(p.meta.d)}</span><br>${esc(p.meta.note)}`:'<span class="d">Hover to identify a part. Click to select it, double-click to show only that part.</span>';};
+renderer.domElement.addEventListener('pointermove',e=>{const p=pick(e); if(p){tip.style.display='block';tip.textContent=p.name;const r=view.getBoundingClientRect();tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+12)+'px';}else tip.style.display='none';});
+renderer.domElement.addEventListener('click',e=>{const p=pick(e); selId=p?p.id:null; show(p);});
+renderer.domElement.addEventListener('dblclick',e=>{const p=pick(e); if(p){parts.forEach(q=>q.obj.visible=q===p); sync(); show(p);}});
+function size(){const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(view); size();
+renderer.setAnimationLoop(t=>{if(tween)tween(t); ctl.update(); renderer.render(scene,cam);});
+}
+</script>
+</body>
+</html>

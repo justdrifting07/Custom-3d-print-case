@@ -1,10 +1,10 @@
-**Current status:** See [the latest handoff](docs/CLAUDE-HANDOFF.md) before using any tray or pedestal files.
+**Current status (2026-12-10):** print set 1, the motherboard tray and the rolled-ribbon handle, is ready to print. See [print/README.md](print/README.md), [the analysis](docs/tray-analysis.md) and [the latest handoff](docs/CLAUDE-HANDOFF.md). The pedestal comes next.
 
 # Custom 3D-printed PC case ("G5 Edition")
 
 This is an open-frame PC case, printed in silver PETG and inspired by the Power Mac G5. It is designed around one specific build (listed below). This repository holds everything needed to finish the design: the decisions made so far, the measurements taken from the real parts, the fastener test results, the design rules, the current 3D concept and the original V10.4 CAD.
 
-**Status (2026-12-09): the look is still being agreed.** Nothing in this repository is a released, printable part yet. The engineering (V10.5+) starts after the owner approves the look.
+**Status (2026-12-10): the look is approved (rolled-ribbon handle). Print set 1 (tray + handle) is ready but not load-tested yet. The pedestal, shelves and base are still concept only.**
 
 ## Start here (for a person or an AI picking this up)
 
@@ -37,6 +37,8 @@ This is an open-frame PC case, printed in silver PETG and inspired by the Power 
 docs/                 all design documentation (start with HANDOFF.md)
 docs/img/             renders and the measurement photo
 concept/              interactive three.js look concept (open concept/index.html through a local web server)
+print/                print-ready STL/STEP (print set 1) with hardware and assembly notes
+engineering/          CadQuery sources (tray, handle) and the load analysis
 reference/V10.4/      the original V10.4 engineering draft: CadQuery build.py, validate.py, STL/STEP, checks.json
 ```
 

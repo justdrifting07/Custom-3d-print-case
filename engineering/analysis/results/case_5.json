@@ -1,0 +1,24 @@
+{
+ "case": "desk",
+ "E_MPa": 1200.0,
+ "tilted": false,
+ "factor": 1.0,
+ "push_N": 100.0,
+ "max_deflection_mm": 0.012315546615465422,
+ "max_up_mm": 0.0002491268703803689,
+ "worst_point": [
+  153.0,
+  127.0,
+  14.0
+ ],
+ "vm_p99_MPa": 0.04918512617312314,
+ "vm_max_MPa": 0.9597192698975097,
+ "vm_max_at": [
+  151.5,
+  125.5,
+  13.0
+ ],
+ "total_load_N": 144.50796999999997,
+ "label": "On desk + 100 N hand push on front-right corner",
+ "n": 5
+}
