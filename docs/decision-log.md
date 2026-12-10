@@ -1,6 +1,7 @@
 # Decision log (newest first)
 
 ## 2026-12-10
+- Fit sample passed (owner): the M3 nut and standoff, the PCI M4, and the handle-edge M4 nut slot all fit. The nut stays in the underside slot and the side screw threads through it. Tray R2 holes are confirmed. A brief R3 change, made on a misread of the photo, was reverted.
 - Fit sample (owner): the M3 standoff, PCI M4 and nut pockets fit well. The handle-edge M4 jammed about 2 mm short. Cause: the R2 nut slot opened to the underside, so the nut slid off the screw axis, and the 16 mm bore was too short for an M4 × 20 tested without the rail. **Tray R3:** the slot now opens from the top (hidden under the board) so the nut rests on the axis, the slot is 2.9 wide, and the bore is 21 deep.
 - Owner: keep ChatGPT's rolled-ribbon handle exactly ("your designs were terrible"), build it into the final design, and print the motherboard tray first so the PC runs on a desk. The pedestal attaches later.
 - Tray R2: board holes match the fit gauge, and handle and dock points are frozen. **Added 2 outrigger dock points under the GPU end** after the analysis showed 3.5 mm long-term sag on 4 points (0.5 mm with 6).
