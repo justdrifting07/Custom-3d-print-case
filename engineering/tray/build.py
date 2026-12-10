@@ -1,10 +1,23 @@
-"""Bench tray R1. Millimetres, +Y forward. Output solids in print orientation."""
+"""Motherboard tray R2 (from ChatGPT's R1). Millimetres, +Y forward, deck bottom z=0, top z=14.
+Output solids are in print orientation (deck: underside on the plate).
+
+R2 changes vs R1:
+- Board mounts asserted against the fit-gauge pattern (9 holes, historical (3.1,0) omitted).
+- Removed R1's vertical 'future side rail' holes at x=+/-150 (replaced below).
+- Handle joint frozen: 3 horizontal M4 per side through the ribbon side rail into
+  captive nuts in slots that open on the hidden underside.
+- Outrigger points: 2 more dock-style M4 points at x=+142, y=-67/+60 for a support arm under
+  the GPU end (cuts long-term sag of the docked tray, see engineering/analysis).
+- Dock joint frozen: R1's four M4 dock holes kept; each gets a 10 mm x 2.5 mm underside
+  counterbore that takes a matching spigot on the pedestal dock (locates + carries the
+  15-degree downhill shear in bearing instead of through the bolts).
+"""
 from pathlib import Path
 import math
 import sys
 import cadquery as cq
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("tray-r1")
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]/'print'/'01_tray'
 OUT.mkdir(parents=True, exist_ok=True)
 
 def rect(x, y, width, depth, bottom, height, radius=0):
@@ -39,18 +52,37 @@ for x0,x1,y0,y1 in [
 deck=deck.cut(rect(37,-122,79,13,-1,16,2))
 pattern=[(0,0),(4.9,0),(11.1,.9),(0,6.1),(4.9,6.1),(11.1,6.1),(0,8.95),(4.9,8.95),(11.1,8.95)]
 mounts=[(-152.4+(.65+x)*25.4,-121.92+(.4+y)*25.4) for x,y in pattern]
+GAUGE=[(-135.89,-111.76),(-11.43,-111.76),(146.05,-88.9),(-135.89,43.18),(-11.43,43.18),(146.05,43.18),(-135.89,115.57),(-11.43,115.57),(146.05,115.57)]
+assert all(abs(a-c)<1e-6 and abs(b-d)<1e-6 for (a,b),(c,d) in zip(mounts,GAUGE)), 'board holes differ from fit gauge'
 for x,y in mounts:
     # 3.2 mm roof + measured 2.2 mm nut fits a 6 mm male stud.
     deck=deck.cut(bore(x,y,3.4,-1,16)).cut(hexagon(x,y,5.8,-1,11.8))
 # Flush top-loading nut pockets for underside adapters, accessible before board fit.
 # Rectangular pairs for future keyed side rails and common pedestal adapter.
-interface=[(x,y) for x in (-150,150) for y in (-68,74)]
-interface += [(x,y) for x in (-128,-12) for y in (-67,60)]
-for x,y in interface:
-    deck=deck.cut(bore(x,y,4.5,-1,16)).cut(hexagon(x,y,7.3,10.5,4.5))
+DOCK=[(x,y) for x in (-128,-12) for y in (-67,60)]          # frozen: pedestal must match
+# R2: two outrigger points on the GPU side (same nut/spigot detail). The pedestal's right-hand
+# support arm bolts here so the GPU end is not a 168 mm cantilever carried by plastic for years.
+OUTRIGGER=[(142,-67),(142,60)]
+for x,y in DOCK+OUTRIGGER:
+    deck=deck.cut(bore(x,y,4.5,-1,16)).cut(hexagon(x,y,7.3,10.5,4.5)).cut(bore(x,y,10,-1,3.5))
+# Handle side rails: horizontal M4 at z=7 from the outside face into captive nuts.
+HANDLE_Y=(-118,0,98); HANDLE_Z=7
+for sx in (-1,1):
+    for y in HANDLE_Y:
+        b=cq.Workplane('YZ').center(y,HANDLE_Z).circle(2.25).extrude(16).translate((sx*156-(16 if sx>0 else 0),0,0))
+        deck=deck.cut(b)
+        # nut slot: 3.0 wide in X (nut 2.7), 7.3 across flats in Y, open to the underside
+        deck=deck.cut(rect(sx*148.5,y,3.0,7.3,-1,1+HANDLE_Z+4.3,0))
 # Two vertical screws retain the adjustable PCI bracket tower. Captive nuts below.
 for x in (85,100):
     deck=deck.cut(bore(x,-140,4.5,-1,16)).cut(hexagon(x,-140,7.3,-1,5.7))
+# keep-out check: every handle nut slot / dock counterbore at least 2 mm from every board-mount nut pocket
+for hx,hy in [(sx*148.5,y) for sx in (-1,1) for y in HANDLE_Y]:
+    for mx,my in mounts:
+        assert abs(hx-mx)>1.5+2.9+2 or abs(hy-my)>3.65+2.9+2, ('handle slot clashes with board mount',hx,hy)
+for ox,oy in OUTRIGGER:
+    for mx,my in mounts:
+        assert math.hypot(ox-mx,oy-my) > 5+4.2+2, ('outrigger clashes with board mount',ox,oy)
 save('01_bench_tray',deck)
 
 # Rear I/O retention tower, independent of future shelf GPU mount. Geometry
