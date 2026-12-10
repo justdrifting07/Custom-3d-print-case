@@ -1,6 +1,4 @@
-"""Motherboard tray R3 (R2 + handle nut slots open to the top so the nut stays on the bolt axis)
-
-Motherboard tray R2 (from ChatGPT's R1). Millimetres, +Y forward, deck bottom z=0, top z=14.
+"""Motherboard tray R2 (from ChatGPT's R1). Millimetres, +Y forward, deck bottom z=0, top z=14.
 Output solids are in print orientation (deck: underside on the plate).
 
 R2 changes vs R1:
@@ -71,14 +69,10 @@ for x,y in DOCK+OUTRIGGER:
 HANDLE_Y=(-118,0,98); HANDLE_Z=7
 for sx in (-1,1):
     for y in HANDLE_Y:
-        b=cq.Workplane('YZ').center(y,HANDLE_Z).circle(2.25).extrude(21).translate((sx*156-(21 if sx>0 else 0),0,0))   # 21 deep: an M4x20 + washer never bottoms out, even without the rail
+        b=cq.Workplane('YZ').center(y,HANDLE_Z).circle(2.25).extrude(16).translate((sx*156-(16 if sx>0 else 0),0,0))
         deck=deck.cut(b)
-        # nut slot (R3): open to the TOP (hidden under the board), 2.9 wide in X (nut 2.7), 7.3 across
-        # flats in Y. Gravity rests the nut, corners up/down (8.43 across corners), on the slot floor
-        # with its centre on the bolt axis. R2 opened to the underside, so the nut slid down off the
-        # axis and the screw jammed about 2 mm short (owner's fit sample, 2026-12-09).
-        floor=HANDLE_Z-7.3/math.cos(math.pi/6)/2
-        deck=deck.cut(rect(sx*148.5,y,2.9,7.3,floor,16-floor,0))
+        # nut slot: 3.0 wide in X (nut 2.7), 7.3 across flats in Y, open to the underside
+        deck=deck.cut(rect(sx*148.5,y,3.0,7.3,-1,1+HANDLE_Z+4.3,0))
 # Two vertical screws retain the adjustable PCI bracket tower. Captive nuts below.
 for x in (85,100):
     deck=deck.cut(bore(x,-140,4.5,-1,16)).cut(hexagon(x,-140,7.3,-1,5.7))
