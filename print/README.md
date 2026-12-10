@@ -6,7 +6,7 @@ Sources: `engineering/tray/build.py` (tray R2, PCI post, PCI retainer) and `engi
 
 | File | Size (mm) | Print orientation (face on the plate) | Notes |
 |---|---|---|---|
-| `00_test/00_fit_sample_tray_corner` + `00_fit_sample_handle_rail` | 64 × 72 × 14 and 10 × 40 × 14 | Underside (both) | **Print this first, about an hour.** It is cut straight from the real tray and handle, so it tests the exact holes and pockets. |
+| `00_test/00_fit_sample_tray_corner` + `00_fit_sample_handle_rail` | 64 × 72 × 14 and 10 × 40 × 14 | Underside (both) | **Print this first (a short print; check the slicer time).** It is cut straight from the real tray and handle, so it tests the exact holes and pockets. |
 | `01_tray/01_bench_tray` | 312 × 284 × 14 | Underside, which is hidden on the desk and on the pedestal | Fits the 325 × 320 plate with a 3 mm brim (about 318 × 290). Print it first. |
 | `01_tray/02_pci_post` | 29 × 28 × 135 tall, printed lying down | Its outer side face | Holds the GPU bracket end. |
 | `01_tray/03_pci_retainer` | 110 × 14 × 15 | Its top face, which sits against the card bracket and can't be seen | Slides on the post to clamp the GPU bracket. |
