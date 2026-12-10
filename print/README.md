@@ -31,7 +31,7 @@ ChatGPT's earlier Bambu Studio slice of R1 used 0.2 mm layers, 5 walls, 30% gyro
 
 ## Assembly order (desk build)
 
-1. Press all the nuts in before anything covers them: 9 × M3 (board pockets, underside), 6 × M4 (handle slots, underside), and 2 × M4 (PCI post pockets, underside). The 6 dock pockets on the top stay empty until the pedestal exists. If a nut is loose, a drop of CA on its pocket wall holds it.
+1. Press all the nuts in before anything covers them: 9 × M3 (board pockets, underside), 6 × M4 dropped into the handle slots **from the top**, corners pointing up and down. They rest on the slot floor, exactly on the screw line, and 2 × M4 (PCI post pockets, underside). The 6 dock pockets on the top stay empty until the pedestal exists. If a nut is loose, a drop of CA on its pocket wall holds it.
 2. Thread the 9 standoffs down into the nuts, finger-tight plus a quarter turn. PETG doesn't like over-torque.
 3. Bolt the PCI post on, leaving it loose enough to slide.
 4. Bolt both handle sides to the tray with 3 × M4 × 20 each.
