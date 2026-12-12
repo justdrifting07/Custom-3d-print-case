@@ -1,5 +1,8 @@
 # Decision log (newest first)
 
+## 2026-12-12
+- **Mirror error found (owner's printed R1 tray):** the board only lined up with the tray upside down. The whole design frame had the board mirrored left-right: CPU end at -X when it is really at +X, seen from above with the rear I/O edge at -Y. The fit gauge hid this because a flat gauge can be flipped. Fix: all tray parts are now exported mirrored (`MIRROR_X` in engineering/tray/build.py). Hole sizes and fits are unchanged. The analysis results still hold by symmetry. **New frame: CPU end, socket (x +61) and cooler at +X; x16 slot (x about -27), PCI post (x -85/-100) and the outrigger dock points (x -142) at -X.** The handle is symmetric and unchanged.
+
 ## 2026-12-10
 - Fit sample passed (owner): the M3 nut and standoff, the PCI M4, and the handle-edge M4 nut slot all fit. The nut stays in the underside slot and the side screw threads through it. Tray R2 holes are confirmed. A brief R3 change, made on a misread of the photo, was reverted.
 - Fit sample (owner): the M3 standoff, PCI M4 and nut pockets fit well. The handle-edge M4 jammed about 2 mm short. Cause: the R2 nut slot opened to the underside, so the nut slid off the screw axis, and the 16 mm bore was too short for an M4 × 20 tested without the rail. **Tray R3:** the slot now opens from the top (hidden under the board) so the nut rests on the axis, the slot is 2.9 wide, and the bore is 21 deep.

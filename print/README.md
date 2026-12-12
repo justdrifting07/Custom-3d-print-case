@@ -1,4 +1,6 @@
-# Print set 1: motherboard tray + rolled-ribbon handle (2026-12-10)
+# Print set 1: motherboard tray + rolled-ribbon handle (2026-12-10, tray mirrored 2026-12-12)
+
+**2026-12-12:** the tray, PCI post and retainer are now mirrored left-right to match the real board. Any tray printed before this date, including the R1 3MF, only fits the board upside down. Reprint it from these files.
 
 These are the parts to print first. With them the PC runs on a desk. The pedestal, shelves and base come later, and they bolt onto points that are already in this tray, so nothing here needs reprinting.
 

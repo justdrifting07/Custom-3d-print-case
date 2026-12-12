@@ -1,4 +1,6 @@
-"""Motherboard tray R2 (from ChatGPT's R1). Millimetres, +Y forward, deck bottom z=0, top z=14.
+"""Motherboard tray R4 = R2 mirrored left-right to match the real board (see MIRROR_X).
+
+Motherboard tray R2 (from ChatGPT's R1). Millimetres, +Y forward, deck bottom z=0, top z=14.
 Output solids are in print orientation (deck: underside on the plate).
 
 R2 changes vs R1:
@@ -32,7 +34,15 @@ def bore(x, y, diameter, bottom, height):
 def hexagon(x,y,af,z,h):
     return cq.Workplane("XY").center(x,y).polygon(6,af/math.cos(math.pi/6)).extrude(h).translate((0,0,z))
 
+# MIRROR FIX (2026-12-12): every coordinate in this file uses the old frame, which had the board
+# mirrored (CPU end at -X). Real ATX boards seen from above with the rear I/O edge at -Y have the
+# CPU end at +X; the owner's R1 print only fitted the board upside down. All parts are mirrored
+# (x -> -x) on export, so the printed parts match the real board. Asserts below stay in the old frame.
+MIRROR_X = True
+
 def save(name, part):
+    if MIRROR_X:
+        part = part.mirror('YZ')
     solid = part.val()
     assert len(part.solids().vals()) == 1 and solid.isValid(), name
     cq.exporters.export(part, str(OUT/(name+'.step')))

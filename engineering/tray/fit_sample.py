@@ -10,7 +10,7 @@ R = Path(__file__).resolve().parents[2]
 OUT = R/'print'/'00_test'; OUT.mkdir(parents=True, exist_ok=True)
 tray = cq.importers.importStep(str(R/'print/01_tray/01_bench_tray.step'))
 side = cq.importers.importStep(str(R/'print/02_handle/04_handle_side_R.step'))
-corner = tray.intersect(cq.Workplane('XY').box(64, 72, 30, centered=(False, False, False)).translate((92, -155, -1)))
+corner = tray.intersect(cq.Workplane('XY').box(64, 72, 30, centered=(False, False, False)).translate((-156, -155, -1)))   # tray is exported mirrored (x -> -x)
 rail = side.intersect(cq.Workplane('XY').box(20, 40, 15, centered=(False, False, False)).translate((155, -138, -0.5)))
 for name, wp in (('00_fit_sample_tray_corner', corner), ('00_fit_sample_handle_rail', rail)):
     assert len(wp.solids().vals()) == 1, name

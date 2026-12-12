@@ -78,7 +78,7 @@ td.n{white-space:nowrap}
     <thead><tr><th>Item</th><th>Size (mm)</th><th>Notes</th><th>Status</th></tr></thead>
     <tbody id="tb"></tbody>
   </table>
-  <p class="note">Frame: X left/right (CPU end at −X), Y positive toward the front, Z up, deck underside at Z 0. "Docked tilt" leans the tray 15° the way it will sit on the pedestal later. The PCI retainer height is adjustable; it is drawn mid-slot.</p>
+  <p class="note">Frame: X left/right (CPU end at +X), Y positive toward the front, Z up, deck underside at Z 0. "Docked tilt" leans the tray 15° the way it will sit on the pedestal later. The PCI retainer height is adjustable; it is drawn mid-slot.</p>
 </section>
 <script>
 window.addEventListener('error',e=>{const l=document.getElementById('load'); if(l) l.textContent='The 3D view could not start: '+(e.message||'script error');});
@@ -130,12 +130,12 @@ add(part('sideL','04 Handle side, left','print',mesh('sideL'),{d:'10 × 266 × 2
 add(part('sideR','04 Handle side, right','print',mesh('sideR'),{d:'10 × 266 × 203',s:'v',note:'Mirror of the left side.',ex:V(90,0,0)}));
 add(part('grip','05 Handle grip','print',mesh('grip'),{d:'332 × 53 × 30',s:'v',note:'Rolled top. Bonds onto a tongue on each side upright (gel CA or 2-part epoxy). Cosmetic: do not lift the PC by it.',ex:V(0,0,90)}));
 { const g=new THREE.Group(); g.add(at(box(304.8,243.84,1.6,M.pcb),0,0,20.8));
-  for(const [x,y] of [[-135.89,-111.76],[-11.43,-111.76],[146.05,-88.9],[-135.89,43.18],[-11.43,43.18],[146.05,43.18],[-135.89,115.57],[-11.43,115.57],[146.05,115.57]]) g.add(at(cyl(2.8,6,M.gsil),x,y,17));
+  for(const [x,y] of [[135.89,-111.76],[11.43,-111.76],[-146.05,-88.9],[135.89,43.18],[11.43,43.18],[-146.05,43.18],[135.89,115.57],[11.43,115.57],[-146.05,115.57]]) g.add(at(cyl(2.8,6,M.gsil),x,y,17));
   add(part('mb','ASUS TUF B850-E WIFI','pc',g,{d:'305 × 244, on 6 mm standoffs',s:'e',note:'Board size from ASUS; hole pattern confirmed on your gauge print.',ex:V(0,0,40)})); }
-{ const g=new THREE.Group(); g.add(at(box(127,114,159,M.gsil),-61,-1,21.6+79.5));
-  add(part('cool','Hyper 612 APEX (box)','pc',g,{d:'127 × 114 × 159',s:'p',note:'Centred on your measured socket position (x −61, y −1). Real fin shape and orientation not drawn.',ex:V(0,0,110)})); }
-{ const g=new THREE.Group(); g.add(at(box(38,285,112,M.black),27+19,-122+142.5,21.6+12+56)); g.add(at(box(36,2,120,M.gsil),27+19,-123,21.6+56));
-  add(part('gpu','RTX 3080 FE (box)','pc',g,{d:'285 × 112 × 38',s:'p',note:'In the x16 slot you measured (x ≈ +27). Runs front to back with the bracket at the rear. About 34 mm overhangs the front edge of the tray.',ex:V(0,0,160)})); }
+{ const g=new THREE.Group(); g.add(at(box(127,114,159,M.gsil),61,-1,21.6+79.5));
+  add(part('cool','Hyper 612 APEX (box)','pc',g,{d:'127 × 114 × 159',s:'p',note:'Centred on your measured socket position (x +61, y −1). Real fin shape and orientation not drawn.',ex:V(0,0,110)})); }
+{ const g=new THREE.Group(); g.add(at(box(38,285,112,M.black),-27-19,-122+142.5,21.6+12+56)); g.add(at(box(36,2,120,M.gsil),-27-19,-123,21.6+56));
+  add(part('gpu','RTX 3080 FE (box)','pc',g,{d:'285 × 112 × 38',s:'p',note:'In the x16 slot you measured (x ≈ −27). Runs front to back with the bracket at the rear. About 34 mm overhangs the front edge of the tray.',ex:V(0,0,160)})); }
 const tags={v:['print file','v'],e:['measured','e'],p:['box','p']};
 for(const g of ['print','pc']) document.getElementById('g-'+g).innerHTML=parts.filter(p=>p.group===g).map(p=>`<label class="row"><input type="checkbox" checked data-id="${p.id}"><span class="sw" style="background:${p.group==='print'?'#c9ccd0':'#1c1d20'}"></span>${p.name}<span class="tag ${tags[p.meta.s][1]}">${tags[p.meta.s][0]}</span></label>`).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

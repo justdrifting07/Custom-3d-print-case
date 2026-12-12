@@ -1,4 +1,6 @@
-# Current handoff — 2026-12-10 (Claude)
+# Current handoff — 2026-12-10 (Claude), updated 2026-12-12
+
+> **2026-12-12 frame fix:** the board was mirrored in every earlier file (R1 and R2). The exported tray parts are now mirrored to match the real board: CPU end at +X, GPU slot, PCI post and outriggers at -X. Numbers written below and in the scripts are still in the OLD frame (CPU at -X); `MIRROR_X` flips them on export. Any new pedestal work must use the exported (mirrored) geometry. See decision-log.md.
 
 **Print set 1 is ready to print:** the motherboard tray R2, the PCI post and retainer, and the rolled-ribbon handle (2 sides + grip). Files and the step-by-step build are in [print/README.md](../print/README.md). The load analysis is in [tray-analysis.md](tray-analysis.md). The interactive preview is at `concept/print-set-1/index.html`.
 

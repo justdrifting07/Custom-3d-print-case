@@ -22,6 +22,8 @@ import pyamg
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 tray = trimesh.load(ROOT / 'print/01_tray/01_bench_tray.stl')
+tray.apply_transform(np.diag([-1.0, 1, 1, 1]))   # exported parts are mirrored; analyse in the old frame
+if tray.volume < 0: tray.invert()
 G = 9.81
 E_SHORT, E_LONG, NU = 1200.0, 400.0, 0.38          # MPa, effective printed values (assumed)
 

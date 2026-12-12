@@ -1,3 +1,5 @@
+> **Frame note (2026-12-12):** coordinates in this file use the old frame, which had the board mirrored (CPU end at -X). Exported parts flip x (MIRROR_X), so the real socket is at x about +61 in the printed tray.
+
 # Measurements (taken from the real parts)
 
 ## Coordinate frame (same as V10.4 and the concept)
