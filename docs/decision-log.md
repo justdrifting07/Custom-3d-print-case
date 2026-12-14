@@ -46,3 +46,10 @@ Rev D proposes folding the tray into the handle to keep the sides flush througho
 
 ## 2026-12-04
 - Handoff from V10.4. In the V10.4 assembly the GPU ran along X, which is wrong. It should run along Y, with the bracket at the rear.
+
+## 2026-12-14: Stand and shelves look rev D (awaiting approval)
+- Tray, PCI post, handle sides and grip printed. Next: stand (dock wedge, pillar, base) and shelves.
+- Rev C pedestal flipped left-right with the board-frame fix: pillar now x +15..+77 under the CPU/cooler and the four dock points (x +12/+128); two outrigger rails under the tray reach the GPU-side points at x -142. From the front, the two small shelves are on the owner's left and the PSU unit on the right.
+- Dock wedge: flat bottom on the pillar top (z 294), top follows the 15° tray underside.
+- Wi-Fi antenna: three candidate spots in the viewer (A rear handle leg on the CPU side, recommended; B on the grip; C lower shelf). Antenna size is a placeholder until measured.
+- Viewer: concept/stand/ (artifact bd9847aa-408e-474b-9364-4481af5cf21b). Look only, nothing engineered yet.
