@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G5 case stand and shelves, look rev D</title>
+<title>G5 case stand and shelves R1</title>
 <style>
 /*
 VOICE: calm product page; this is a look review, not an engineering sheet.
@@ -40,8 +40,8 @@ ul{margin:0;padding-left:18px;font-size:14px}li{margin:4px 0}
 </head>
 <body>
 <header>
-  <h1>Stand and shelves, look rev D</h1>
-  <p class="sub">Look only, to agree the shape before engineering. Your printed tray, handle sides and grip are the real print files. The stand is rev C flipped to match the corrected board, so from the front the two small shelves sit on your left and the PSU on your right.</p>
+  <h1>Stand and shelves R1</h1>
+  <p class="sub">Engineered parts, ready to print. Everything shown is the real print geometry: your printed tray and handle, plus the new stand and shelves. The PSU and PC parts are simple boxes.</p>
 </header>
 <div class="wrap">
   <div class="view" id="view">
@@ -58,14 +58,12 @@ ul{margin:0;padding-left:18px;font-size:14px}li{margin:4px 0}
       <label class="row"><input type="checkbox" id="t-print" checked>Printed tray and handle (done)</label>
       <label class="row"><input type="checkbox" id="t-xray">See inside the pillar</label>
     </div>
-    <div class="card"><h2>Wi-Fi antenna spot</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-a="0">A: rear leg</button><button data-a="1">B: crossbar</button><button data-a="2">C: base</button></div>
-      <p id="ainfo" style="font-size:14px;color:var(--mute);margin:8px 0 0"></p></div>
     <div class="card"><h2>Explode</h2><input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode"></div>
     <div class="card"><h2>Worth a look</h2><ul>
-      <li>The stand docks to all six points under your tray: the four under the CPU side sit on a wedge on top of the pillar, and two rails under the tray reach out to the outrigger points on the GPU side.</li>
-      <li>The pillar sits under the CPU and cooler now, which is the heavy side.</li>
-      <li>The GPU hangs about 34 mm past the front of the tray. Select Left to see it.</li>
-      <li>Shelf heights, widths and corner radii are all easy to change.</li>
+      <li>Tick "See inside the pillar" to see the two M5 rods. They clamp base, pillar and dock together so the plastic stays in compression.</li>
+      <li>Use Explode to see how the parts come apart.</li>
+      <li>The dock wedge bolts to all six points under your tray. Its rails taper from 30 mm deep at the wedge to 14 mm at the tip.</li>
+      <li>Fit check: no overlaps between any stand part and your tray, handle, PSU or rods.</li>
     </ul></div>
   </aside>
 </div>
@@ -140,65 +138,6 @@ function roundedPoly(pts,rad,holeOf){ // pts [[y,z]...], rad per corner; returns
   for(let i=0;i<n;i++){ const r=rad[i], c=P(i), a=cut(c,P(i-1),r), b=cut(c,P(i+1),r);
     if(i===0) sh.moveTo(...a); else sh.lineTo(...a); if(r>0) sh.quadraticCurveTo(c[0],c[1],b[0],b[1]); }
   sh.closePath(); return sh; }
-// ---------------- stand: rev C pedestal, flipped left-right as one group to match the corrected board
-const ped=new THREE.Group(); ped.scale.x=-1; root.add(ped);
-const PX0=-77, PX1=-15, PW=PX1-PX0, PXC=(PX0+PX1)/2, PD=140;      // pillar 62 x 140, left of centre (rev C, was 48)
-{ const g=new THREE.Group(); g.add(at(slab(300,256,14,40),0,0,7));
-  for(const [x,y] of [[-125,-102],[125,-102],[-125,102],[125,102]]) g.add(at(cylZ(11,5,M.rubber),x,y,-2.5));
-  add(ped,part('base','Base','print',g,'300 × 256, large G5-style corner radii. Sits inside the tray footprint.',V(0,0,-70))); }
-{ const g=new THREE.Group();   // vertical pillar: extrude along Z, so build from a rounded footprint
-  // U-section, open at the back: 10 mm side walls (tie rods inside them), 6 mm front wall
-  const foot=roundedPoly([[0,0],[0,PD],[PW,PD],[PW,0],[PW-10,0],[PW-10,PD-6],[10,PD-6],[10,0]],[3,22,22,3,2,6,6,2]);
-  const geo=new THREE.ExtrudeGeometry(foot,{depth:272,bevelEnabled:true,bevelThickness:4,bevelSize:1.6,bevelSegments:5,curveSegments:24});
-  M.pil=alu(); M.pil.side=THREE.DoubleSide; geo.translate(-PW/2,-PD/2,14+4); const m=new THREE.Mesh(geo,M.pil); m.position.x=PXC; g.add(m);
-  for(const z of [70,178,262]) g.add(at(rbox(PW-18,8,6,3,M.alu),PXC,-PD/2+6,z));   // tie bars across the open back: stiffen the U and give cable-tie points
-  add(ped,part('pillar','Main pillar','print',g,'62 × 140 U-section spine, open at the back so cables can be laid in and organised. 10 mm side walls carry the steel tie rods; three tie bars across the opening stiffen it and double as cable-tie points. Printed standing up.',V(0,0,0))); }
-// tie rods: hidden unless "See inside the pillar" is on
-{ const g=new THREE.Group(), rodM=new THREE.MeshStandardMaterial({color:0x8d9196,metalness:.9,roughness:.35});
-  for(const x of [PXC-PW/2+5,PXC+PW/2-5]){ g.add(at(cylZ(2.5,300,rodM,16),x,20,152));
-    for(const z of [6,300]) g.add(at(cylZ(4.6,3.6,rodM,6),x,20,z)); }
-  const p=add(ped,part('rods','M5 tie rods','struct',g,'Two M5 threaded rods run from nut pockets under the base, up through the pillar, into the tray dock. Tightened, they clamp every printed layer in compression, and they carry the whole case if you lift it by the handle. They run inside the pillar side walls, out of the cable channel.',V(0,0,0)));
-  p.obj.visible=false; }
-// control panel on the pillar front face
-{ const g=new THREE.Group(), y=PD/2, zc=215;
-  g.add(at(rbox(38,4,120,8,M.dark),PXC,y+1,zc), at(rbox(34,3,116,7,alu(0xdadde1)),PXC,y+3,zc));
-  const guard=at(rbox(18,16,26,5,M.orange),PXC,y+11,zc+40); g.add(guard, at(cylY(2.2,12,M.gsil),PXC,y+8,zc+40));
-  const b=at(cylY(8,5,M.gsil),PXC,y+5,zc+12); g.add(b);
-  g.add(at(rbox(9,2,3.5,1.5,M.hole),PXC,y+4.6,zc-12), at(rbox(13,2,5.5,1,M.hole),PXC,y+4.6,zc-30), at(cylY(3,2,M.hole),PXC,y+4.6,zc-48));
-  add(ped,part('panel','Front control panel','print',g,'Recessed in the pillar face: orange guarded ARM, silver START, USB-C, USB-A, 3.5 mm. No lighting.',V(0,90,0))); }
-// left shelves cantilevered off the pillar
-const LX0=-150, LX1=PX0-2, LW=LX1-LX0, SD=236, SY=-8;
-function leftShelf(z,id,name){
-  const g=new THREE.Group(), cx=(LX0+LX1)/2;
-  g.add(at(slab(LW,SD,4,14,true),cx,SY,z));
-  g.add(at(standX(slab(SD,46,4,12,true)),LX0+2,SY,z+23-2));
-  g.add(at(standY(slab(LW,46,4,12,true)),cx,SY-SD/2+2,z+23-2));
-  // curved gusset under the floor, against the pillar
-  const Rg=26, sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(Rg,0); sh.absarc(Rg,Rg,Rg,-Math.PI/2,-Math.PI,true); sh.lineTo(0,0);
-  const gg=new THREE.ExtrudeGeometry(sh,{depth:SD-40,bevelEnabled:false,curveSegments:24}); const gm=new THREE.Mesh(gg,M.alu);
-  gm.quaternion.copy(basis(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(0,-1,0))); at(gm,LX1+2,SY+(SD-40)/2,z-2); g.add(gm);
-  // root flange against the pillar with two flush M4 button heads
-  g.add(at(standX(slab(SD-30,46,5,10)),LX1-2.5,SY,z+25));
-  for(const dy of [-60,60]){ const b=cylY(4.5,1.2,M.gsil); b.rotation.z=Math.PI/2; g.add(at(b,LX1-5.4,SY+dy,z+36)); }
-  return add(ped,part(id,name,'print',g,'Hangs off the pillar. The curved gusset underneath takes the weight against the pillar wall, and the root flange bolts through with two M4 into captive nuts inside the pillar. Perforated floor, outer side and rear walls, open front.',V(-110,0,0)));
-}
-leftShelf(70,'shL1','Left shelf, lower'); leftShelf(178,'shL2','Left shelf, upper');
-// right unit: lower shelf + PSU shelf, tied by a perforated outer wall and rear wall
-const RX0=PX1+2, RX1=150, RW=RX1-RX0, RXC=(RX0+RX1)/2;
-{ const g=new THREE.Group();
-  g.add(at(slab(RW,SD,4,14,true),RXC,SY,40));
-  g.add(at(standX(slab(SD,118,4,14,true)),RX1-2,SY,14+59));
-  g.add(at(standY(slab(RW,118,4,14,true)),RXC,SY-SD/2+2,14+59));
-  add(ped,part('shR1','Right lower shelf','print',g,'Open-front shelf between the base and the PSU shelf.',V(110,0,-30))); }
-{ const g=new THREE.Group(); const z=136;
-  g.add(at(slab(RW,SD,6,14,true),RXC,SY,z));
-  g.add(at(standX(slab(SD,44,4,12,true)),RX1-2,SY,z+22));
-  add(ped,part('shR2','PSU shelf','print',g,'The PSU sits here, fan down over the perforated floor. Cables go straight up to the tray.',V(110,0,20))); }
-const PSU_X=RXC+2, PSU_Y=SY-30;
-{ const g=new THREE.Group(); g.add(at(rbox(150,150,86,4,M.dark),PSU_X,PSU_Y,139+43));
-  g.add(at(cylZ(62,1,M.gsil),PSU_X,PSU_Y,139.4));
-  for(let i=0;i<6;i++) g.add(at(rbox(14,3,8,1,M.hole),PSU_X-45+i*18,PSU_Y+75.6,139+60));
-  add(ped,part('psu','MSI MPG A850GS PCIE5','pc',g,'150 × 150 × 86. Modular sockets face the front for short, tidy runs up to the board.',V(110,0,60))); }
 const TILT=THREE.MathUtils.degToRad(-15), TRAY_Z=346, S15=Math.sin(-TILT), C15=Math.cos(TILT);
 const tray=new THREE.Group(); tray.position.z=TRAY_Z; tray.rotation.x=TILT; root.add(tray);
 // real print meshes (tray frame, deck top at z 14) -> local frame with the deck top at z 0
@@ -208,15 +147,6 @@ const mesh=(n,mat=M.alu)=>{ let g=new THREE.BufferGeometry(); g.setAttribute('po
   add(tray,part('tray','Motherboard tray (printed)','done',g,'Your printed tray R2 with the PCI post and retainer. Real print file.',V(0,0,60))); }
 { const g=new THREE.Group(); g.add(mesh('sideL'), mesh('sideR'), mesh('grip'));
   add(tray,part('handle','Rolled ribbon handle (printed)','done',g,'Your printed handle sides and grip. Real print files. Looks only, not for lifting.',V(0,0,120))); }
-// dock wedge: top follows the tilted tray underside, bottom sits flat on the pillar top (z 294)
-{ const g=new THREE.Group(), zt=y=>TRAY_Z-14*C15-y*S15, Y0=-80, Y1=72, ZB=294;
-  const sh=roundedPoly([[Y0,ZB],[Y1,ZB],[Y1,zt(Y1)],[Y0,zt(Y0)]],[4,4,6,6]);
-  const geo=new THREE.ExtrudeGeometry(sh,{depth:126,bevelEnabled:true,bevelThickness:3,bevelSize:2,bevelSegments:4,curveSegments:12});
-  const m=new THREE.Mesh(geo,M.alu); m.quaternion.copy(basis(V(0,1,0),V(0,0,1),V(1,0,0))); m.position.x=7; g.add(m);
-  add(root,part('dock','Tray dock wedge','print',g,'Sits on top of the pillar and tilts the tray 15°. Four M4 bolts come up through it into the nuts already in your tray under the CPU side; the steel tie rods end in it.',V(0,0,30))); }
-// outrigger rails under the tray, out to the two GPU-side points
-{ const g=new THREE.Group(); for(const y of [-67,60]) g.add(at(rbox(160,18,16,5,M.alu),-72,y,-14-8-1));
-  add(tray,part('rails','Outrigger rails','print',g,'Two slim rails under the tray, bolted to the dock wedge, reaching the two outrigger points on the GPU side. These cut long-term sag from about 3.5 mm to about 0.5 mm (the earlier tray analysis).',V(0,0,20))); }
 // PC parts in the tray frame (corrected: CPU end at +X, rear I/O at -Y)
 const Z0=7.6;  // board top above the deck top: 6 mm standoffs + 1.6 mm board
 { const g=new THREE.Group(); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(305,244,1.6),M.pcb),0,0,6.8));
@@ -230,31 +160,33 @@ const Z0=7.6;  // board top above the deck top: 6 mm standoffs + 1.6 mm board
 { const g=new THREE.Group(); const L=285, y0=-124; g.add(at(rbox(38,L,112,6,M.gsil),-27,y0+L/2,Z0+60));
   g.add(at(rbox(39,105,100,6,M.dark),-27,y0+60,Z0+60), at(rbox(39,78,100,6,M.dark),-27,y0+L-48,Z0+60));
   add(tray,part('gpu','RTX 3080 Founders Edition','pc',g,'285 mm long, bracket at the rear. Hangs about 34 mm past the front of the tray.',V(0,0,170))); }
-// Wi-Fi antenna: three candidate spots (size is a placeholder until measured)
-const ANT=[]; const antM=new THREE.MeshStandardMaterial({color:0x1c1d20,metalness:.2,roughness:.6});
-function antenna(parent,pos,cable,id,name,note){ const g=new THREE.Group();
-  g.add(at(rbox(44,30,10,6,antM),pos.x,pos.y,pos.z+5), at(rbox(26,8,120,4,antM),pos.x,pos.y,pos.z+70));
-  const c=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cable),64,1.6,8),antM); g.add(c);
-  const p=add(parent,part(id,name,'ant',g,note,V(0,-40,0))); ANT.push(p); return p; }
-antenna(tray,V(146,-136,60),[V(110,-128,Z0+12),V(132,-140,Z0+20),V(146,-138,40),V(146,-136,62)],'antA','Antenna A: rear handle leg',
-  'A printed clip holds the antenna on the inside of the rear handle leg on the CPU side, above the board. Short cable straight from the I/O, and it reads as part of the handle.');
-antenna(tray,V(0,-64,231),[V(110,-128,Z0+12),V(150,-138,60),V(152,-110,150),V(120,-70,226),V(20,-64,232)],'antB','Antenna B: on the crossbar',
-  'Sits in a small cradle on top of the grip. Highest and clearest spot for signal, but the cable has to follow a handle leg up and across.');
-antenna(root,V(-110,-100,44),[V(110,-128,10),V(100,-150,-30),V(-20,-150,-140),V(-90,-120,-280),V(-110,-100,-298)].map(v=>{const w=v.clone(); if(v.z>-200){w.applyEuler(new THREE.Euler(TILT,0,0)); w.z+=TRAY_Z;} else w.z+=TRAY_Z; return w;}),'antC','Antenna C: lower shelf',
-  'Hidden on the lower shelf behind the PSU. Cleanest look, but low and next to the PSU, so the signal is weakest.');
-const ANOTE=['A (recommended): clipped inside the rear handle leg on the CPU side. Short cable from the I/O, above the board, looks like part of the handle.','B: on top of the grip. Best signal, but the cable runs up a leg and across the top.','C: hidden on the lower shelf. Cleanest look, weakest signal (low and beside the PSU).'];
-let ASEL=0;
+// ---------------- stand R1: real print meshes (world frame)
+M.pil=alu(); M.pil.side=THREE.DoubleSide;
+const SM=(n,mat=M.alu)=>{ let g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(raw['st_'+n].v,3)); g.setIndex(raw['st_'+n].f); g=g.toNonIndexed(); g.computeVertexNormals(); const m=new THREE.Mesh(g,mat===M.pil?mat:mat.clone()); m.material.side=THREE.DoubleSide; return m; };
+const ST=[['10_base','10 Base','300 × 256 × 14. Rod nuts and washers sit in recesses underneath; the pillar drops 2 mm into a pocket on top. Stick-on rubber feet go underneath.',V(0,0,-60)],
+ ['11_pillar','11 Pillar','62 × 140 U-section, open at the back for cables, 282 mm tall, printed standing up. The two M5 rods run inside its side walls. Corbels on the right face carry the lower shelf and the PSU shelf; the front window takes the control panel later.',V(0,0,0)],
+ ['12_dock','12 Dock wedge + rails','One print. The wedge sits on the pillar and tilts the tray 15°; the tapered rails reach the two GPU-side points. 6 × M4×20 come up into the nuts already in your tray, with a printed dowel ring at each point. The rod nuts slide in from the hidden back.',V(0,0,40)],
+ ['14_left_shelf_low','14 Left shelf (lower)','Hangs off the pillar: the curved gusset pushes against the pillar, two M4×16 stop it tipping. Printed standing on its pillar-side face.',V(90,0,0)],
+ ['14_left_shelf_high','14 Left shelf (upper)','Same part as the lower shelf, printed twice.',V(90,0,0)],
+ ['15_right_walls','15 Right walls','Outer and rear wall in one L-shaped print. Five M4×20 come up through the base into nuts in its feet.',V(-90,0,0)],
+ ['16_right_floor','16 Right lower shelf','Rests on ledges on the walls and a corbel on the pillar. No screws.',V(-60,0,-20)],
+ ['17_psu_shelf','17 PSU shelf','Rests on the walls and a pillar corbel; 4 × M4×12 into nuts in the wall tops. Corner lips locate the PSU, fan down over the holes.',V(-60,0,30)],
+ ['18_panel_blank','18 Panel blank','Fills the control-panel window until you buy the switches. Two M3×8 from inside the pillar.',V(0,60,0)]];
+for(const [n,name,note,ex] of ST){ const g=new THREE.Group(); g.add(SM(n,n==='11_pillar'?M.pil:M.alu)); add(root,part(n,name,'stand',g,note,ex)); }
+{ const g=new THREE.Group(), rodM=new THREE.MeshStandardMaterial({color:0x8d9196,metalness:.9,roughness:.35});
+  for(const x of [24,76]) g.add(at(cylZ(2.5,300,rodM,16),x,-55,153));
+  const p=add(root,part('rods','M5 tie rods','struct',g,'Two M5 rods, 300–305 mm, from the nuts under the base up into captive nuts in the dock wedge. Snug, then retighten after a week.',V(0,0,0))); p.obj.visible=false; }
+{ const g=new THREE.Group(); g.add(at(rbox(150,150,86,4,M.dark),-66,-38,144+43)); g.add(at(cylZ(62,1,M.gsil),-66,-38,144.4));
+  add(root,part('psu','MSI MPG A850GS PCIE5','pc',g,'150 × 150 × 86, fan down over the perforated shelf. Mains socket and switch face the back.',V(-60,0,40))); }
 if(webgl) load.remove(); else load.textContent='WebGL is turned off in this browser, so the 3D view cannot draw.';
 
 // ---------------- UI
 const byId=Object.fromEntries(parts.map(p=>[p.id,p]));
 const setGroup=(fn,on)=>parts.filter(fn).forEach(p=>p.obj.visible=on);
-function applyA(){ ANT.forEach((p,i)=>p.obj.visible=i===ASEL); document.querySelectorAll('[data-a]').forEach(b=>b.style.borderColor=(+b.dataset.a===ASEL)?'var(--ink)':''); document.getElementById('ainfo').textContent=ANOTE[ASEL]; }
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ASEL=+b.dataset.a; applyA();}); applyA();
 document.getElementById('t-pc').onchange=e=>setGroup(p=>p.grp==='pc',e.target.checked);
 document.getElementById('t-print').onchange=e=>setGroup(p=>p.grp==='done',e.target.checked);
 document.getElementById('t-xray').onchange=e=>{const on=e.target.checked; setGroup(p=>p.grp==='struct',on); M.pil.transparent=on; M.pil.opacity=on?.22:1; M.pil.depthWrite=!on; M.pil.needsUpdate=true;};
-document.getElementById('all').onclick=()=>{parts.forEach(p=>p.obj.visible=p.grp!=='struct'&&p.grp!=='gpu2'||document.getElementById('t-xray').checked&&p.grp==='struct'); ['t-pc','t-print'].forEach(i=>document.getElementById(i).checked=true); applyA();};
+document.getElementById('all').onclick=()=>{parts.forEach(p=>p.obj.visible=p.grp!=='struct'&&p.grp!=='gpu2'||document.getElementById('t-xray').checked&&p.grp==='struct'); ['t-pc','t-print'].forEach(i=>document.getElementById(i).checked=true);};
 setGroup(p=>p.grp==='gpu2',false);
 const exEl=document.getElementById('ex'); exEl.oninput=()=>{const k=+exEl.value; parts.forEach(p=>p.obj.position.copy(p.base).addScaledVector(p.ex,k));};
 const views={iso:[-820,980,720],front:[0,1450,300],left:[1450,0,300],right:[-1450,0,300],rear:[500,-1250,620],top:[0,1,1650]};

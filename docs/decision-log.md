@@ -53,3 +53,14 @@ Rev D proposes folding the tray into the handle to keep the sides flush througho
 - Dock wedge: flat bottom on the pillar top (z 294), top follows the 15° tray underside.
 - Wi-Fi antenna: three candidate spots in the viewer (A rear handle leg on the CPU side, recommended; B on the grip; C lower shelf). Antenna size is a placeholder until measured.
 - Viewer: concept/stand/ (artifact bd9847aa-408e-474b-9364-4481af5cf21b). Look only, nothing engineered yet.
+
+## 2026-12-14: Stand and shelves R1 engineered (look rev D approved by the owner)
+- Antenna mount dropped: the owner's antenna has a sticky base.
+- Rods: owner bought HiPicco M5-0.8 304 stainless rods with nuts (300-305 mm). Stand accepts 300-305 mm: base recess 9 deep, dock nut slot 2 mm above the pillar top, 4 mm stop hole above it.
+- Pillar moved to x 19..81 (was 15..77 in the look) so the rod nut slot clears the dock bolt counterbore at x 12. Rods at (24,-55) and (76,-55).
+- Dock = wedge + tapered rails (30 -> 14 mm) in one print, contact face on the plate. Spigots replaced by 6 printed dowel rings so the contact face can print flat.
+- Rod nuts slide into slots open to the hidden rear face; tightened from under the base with an 8 mm socket.
+- Left shelves print standing on their rear wall (the only plate face, back of the case); flange and gusset run to the rear wall so nothing overhangs.
+- Panel blank fills a 24 x 116 window in the pillar front until the switches are bought.
+- Checks run (engineering/stand/check.py): no clashes with tray/handle/PSU/rods, watertight, fits the H2C, inside the tray footprint, overhang scan. Strength = hand calcs only.
+- Files: print/03_stand/ (README has hardware and assembly order). Preview artifact bd9847aa-408e-474b-9364-4481af5cf21b.

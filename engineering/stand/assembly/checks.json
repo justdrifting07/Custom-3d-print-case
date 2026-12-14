@@ -1,0 +1,50 @@
+{
+ "interference_mm3": {},
+ "watertight": {
+  "11_pillar": true,
+  "10_base": true,
+  "12_dock": true,
+  "13_dock_dowel": true,
+  "14_left_shelf_low": true,
+  "14_left_shelf_high": true,
+  "15_right_walls": true,
+  "16_right_floor": true,
+  "17_psu_shelf": true,
+  "18_panel_blank": true
+ },
+ "fits_printer": {
+  "11_pillar": true,
+  "10_base": true,
+  "12_dock": true,
+  "13_dock_dowel": true,
+  "14_left_shelf_low": true,
+  "14_left_shelf_high": true,
+  "15_right_walls": true,
+  "16_right_floor": true,
+  "17_psu_shelf": true,
+  "18_panel_blank": true
+ },
+ "footprint": {
+  "10_base": true,
+  "11_pillar": true,
+  "12_dock": true,
+  "14_left_shelf_high": true,
+  "14_left_shelf_low": true,
+  "15_right_walls": true,
+  "16_right_floor": true,
+  "17_psu_shelf": true,
+  "18_panel_blank": true
+ },
+ "tray_world_bounds": [
+  [
+   -156.0,
+   -153.3,
+   299.1
+  ],
+  [
+   156.0,
+   124.3,
+   385.8
+  ]
+ ]
+}
