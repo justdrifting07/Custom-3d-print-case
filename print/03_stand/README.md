@@ -73,3 +73,12 @@ supports under the outer wall, and those support marks land on the inside of the
 - Left shelf with 3 kg 35 mm out: about 18 N total tension in its two bolts; the gusset carries
   the rest in compression.
 - PSU shelf with an assumed 2 kg PSU: about 0.15 mm sag.
+
+## Combined plates (plates/, made by engineering/stand/plates.py)
+Four 3MF plates. Every part keeps its print orientation, and parts are at least 4 mm apart (8 mm round the pillar for its brim). Open each one in Bambu Studio. Don't press Arrange, because plate C nests the lower shelf inside the L of the right walls on purpose.
+| Plate | Parts | Settings |
+|---|---|---|
+| A | base + 6 dowel rings | structural (0.20 mm, 5 walls, 25% gyroid) |
+| B | dock + pillar (stands 282 tall, 5 mm brim) | structural |
+| C | right walls with the lower shelf nested inside, both left shelves, panel blank | look (0.12-0.16 mm) |
+| D | PSU shelf | look |
